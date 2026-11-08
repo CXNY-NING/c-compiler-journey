@@ -148,6 +148,7 @@
     <ClCompile Include="ast.cpp" />
     <ClCompile Include="cg.cpp" />
     <ClCompile Include="diag.cpp" />
+    <ClCompile Include="expect.cpp" />
     <ClCompile Include="gen.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Parser.cpp" />
@@ -163,6 +164,7 @@
     <ClInclude Include="include\cg.h" />
     <ClInclude Include="include\data.h" />
     <ClInclude Include="include\diag.h" />
+    <ClInclude Include="include\expect.h" />
     <ClInclude Include="include\scanner.h" />
     <ClInclude Include="include\stmt.h" />
     <ClInclude Include="include\sym.h" />

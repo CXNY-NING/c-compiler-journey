@@ -4,6 +4,7 @@
 #include<stdlib.h>
 #include"scanner.h"
 #include"diag.h"
+#include"expect.h"
 
 /*
 //将token中的类型与ast中的操作数链接起来 token->ast_op
@@ -63,7 +64,7 @@ int connect(int tok)
 	if (diag_panic)
 		return A_I_value;
 	//正常解析不应到达此处：报告错误并进入恐慌态，不立即退出
-	diag_error(line, col, E201_EXPECTED_TOKEN, "表达式中出现不符合语法的符号 '%s'", tokens_type[tok]);
+	expect_error(line, col, EXPECT_SET_EXPR_FOLLOW, tok, 0);
 	diag_panic = 1;
 	return A_I_value;
 }
@@ -98,7 +99,7 @@ Ast_node* Primary(void)
 			temp_ast_node = make_leaf(A_INT_ident, id, tok.line, tok.col);
 			break;
 		default://不符合现有语法
-			diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "表达式中出现不符合语法的符号 '%s'", tokens_type[tok.token]);
+			expect_error(tok.line, tok.col, EXPECT_SET_EXPR_FIRST, tok.token, tok.int_value);
 			diag_panic = 1;
 			temp_ast_node = make_leaf(A_I_value, 0, tok.line, tok.col);
 	}

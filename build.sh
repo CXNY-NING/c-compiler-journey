@@ -38,6 +38,7 @@ SOURCES=(
     "$SRC/stmt.cpp"
     "$SRC/symbol.cpp"
     "$SRC/diag.cpp"
+    "$SRC/expect.cpp"
     "$SRC/Parser.cpp"
     "$SRC/Parser1.cpp"
     "$SRC/Parser2.cpp"

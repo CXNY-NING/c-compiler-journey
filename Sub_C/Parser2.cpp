@@ -3,6 +3,7 @@
 #include"Parser.h"
 #include"scanner.h"
 #include"diag.h"
+#include"expect.h"
 
 #include<stdlib.h>
 
@@ -36,7 +37,7 @@ static int connect_Prec(token T)
 	if (diag_panic)
 		return 0;
 	//正常解析不应到达此处：报告错误并进入恐慌态，不立即退出
-	diag_error(line, col, E201_EXPECTED_TOKEN, "表达式中出现不符合语法的符号 '%s'", tokens_type[T.token]);
+	expect_error(line, col, EXPECT_SET_EXPR_FOLLOW, T.token, T.int_value);
 	diag_panic = 1;
 	return 0;
 }

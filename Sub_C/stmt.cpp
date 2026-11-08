@@ -9,6 +9,7 @@
 #include"sym.h"
 #include"stmt.h"
 #include"diag.h"
+#include"expect.h"
 
 //同步记号：语句起始关键字或块/表达式/结束边界，恐慌恢复时跳到这里
 static int is_sync_token(int t)
@@ -37,8 +38,8 @@ static void skip_to_sync(void)
 	diag_panic = 0;//已回到同步点，解除恐慌态
 }
 
-//判断是否是我们所需要的
-void match(int type, const char* str)
+//判断是否是我们所需要的，set 为该位置的 FIRST / FOLLOW 期望集
+void match(int type, unsigned int set)
 {
 	if (tok.token == type)
 	{
@@ -46,47 +47,44 @@ void match(int type, const char* str)
 	}
 	else
 	{
-		//期望记号未出现：报告错误（带位置与期望名），进入恐慌态，不立即退出
-		if (tok.token != I_value)
-			diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "期望 '%s'，但遇到 '%s'", str, tokens_type[tok.token]);
-		else
-			diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "期望 '%s'，但遇到整数 %d", str, tok.int_value);
+		//期望记号未出现：按期望集报告，进入恐慌态，不立即退出
+		expect_error(tok.line, tok.col, set, tok.token, tok.int_value);
 		diag_panic = 1;
 	}
 }
 //分号
 void semi()
 {
-	match(Semicolon, ";");
+	match(Semicolon, EXPECT_ONE(Semicolon));
 }
 
 //变量
 void ident(void)
 {
-	match(INT_ident, "ident");
+	match(INT_ident, EXPECT_ONE(INT_ident));
 }
 
 
 //大括号：左、右
 void L_big(void)
 {
-	match(L_big_bracket, "{");	
+	match(L_big_bracket, EXPECT_ONE(L_big_bracket));	
 }
 
 void R_big(void)
 {
-	match(R_big_bracket, "}");
+	match(R_big_bracket, EXPECT_ONE(R_big_bracket));
 }
 
 //小括号：左右
 void L_small()
 {
-	match(L_bracket, "(");
+	match(L_bracket, EXPECT_ONE(L_bracket));
 }
 
 void R_small()
 {
-	match(R_bracket, ")");
+	match(R_bracket, EXPECT_ONE(R_bracket));
 }
 
 //输出语句
@@ -96,7 +94,7 @@ Ast_node* print_stmt(void)
 	int reg;
 	//去确认第一个字符是print
 	int kwline = tok.line; int kwcol = tok.col;//记录 print 的位置
-	match(print_op, "print");
+	match(print_op, EXPECT_ONE(print_op));
 
 	//读取这之后的表达式
 	tree = Prec_express(0);
@@ -109,7 +107,7 @@ Ast_node* print_stmt(void)
 void var_declaration(void)
 {
 	//确保以int起手
-	match(INT, "int");
+	match(INT, EXPECT_ONE(INT));
 	//下一个是变量
 	ident();
 	//已在恐慌态则放弃本语句，交由 compound_statement 恢复
@@ -150,7 +148,7 @@ Ast_node* assignment_statement(void)
 
 	//读取=
 	int eqline = tok.line; int eqcol = tok.col;//记录 = 的位置
-	match(assign_op, "=");
+	match(assign_op, EXPECT_ONE(assign_op));
 
 	//读取表达式
 	left = Prec_express(0);
@@ -168,7 +166,7 @@ Ast_node* if_stmt(void)
 	
 	//匹配if
 	int ifline = tok.line; int ifcol = tok.col;//记录 if 的位置
-	match(if_op, "if");
+	match(if_op, EXPECT_ONE(if_op));
 	L_small();
 	//计算判断表达式
 	left = Prec_express(0);
@@ -176,7 +174,7 @@ Ast_node* if_stmt(void)
 	//恐慌态下左子树为占位节点，跳过该检查以免误报
 	if (!diag_panic && (left->op<A_equal_op || left->op>A_less_then_or_equal_op))
 	{
-		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "if 条件应为比较表达式");
+		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "if 条件应为比较表达式，可用运算符：%s", expect_set_text(EXPECT_SET_COMPARISON));
 		diag_panic = 1;
 		return NULL;
 	}
@@ -200,7 +198,7 @@ Ast_node* while_stmt(void)
 {
 	//读取while字符
 	int whline = tok.line; int whcol = tok.col;//记录 while 的位置
-	match(while_op, "while");
+	match(while_op, EXPECT_ONE(while_op));
 
 	//读取左括号
 	L_small();
@@ -212,7 +210,7 @@ Ast_node* while_stmt(void)
 	//恐慌态下条件为占位节点，跳过该检查以免误报
 	if (!diag_panic && (condition->op<equal_op || condition->op>less_then_or_equal_op))
 	{
-		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "while 条件应为比较表达式");
+		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "while 条件应为比较表达式，可用运算符：%s", expect_set_text(EXPECT_SET_COMPARISON));
 		diag_panic = 1;
 		return NULL;
 	}
@@ -233,7 +231,7 @@ Ast_node* for_stmt(void)
 {
 	//读取for (
 	int forline = tok.line; int forcol = tok.col;//记录 for 的位置
-	match(for_op, "for");
+	match(for_op, EXPECT_ONE(for_op));
 	L_small();
 
 	//读取前置条件
@@ -269,14 +267,14 @@ Ast_node* do_while_stmt(void)
 {
 	//读取do
 	int doline = tok.line; int docol = tok.col;//记录 do 的位置
-	match(do_op, "do");
+	match(do_op, EXPECT_ONE(do_op));
 
 	//读取循环体
 	Ast_node *run_stmt;
 	run_stmt = compound_statement();
 
 	//读取while (
-	match(while_op, "while");
+	match(while_op, EXPECT_ONE(while_op));
 	L_small();
 
 	//读取判断条件
@@ -285,7 +283,7 @@ Ast_node* do_while_stmt(void)
 	//恐慌态下条件为占位节点，跳过该检查以免误报
 	if (!diag_panic && (condition->op<equal_op || condition->op>less_then_or_equal_op))
 	{
-		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "do-while 条件应为比较表达式");
+		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "do-while 条件应为比较表达式，可用运算符：%s", expect_set_text(EXPECT_SET_COMPARISON));
 		diag_panic = 1;
 		return NULL;
 	}
@@ -332,7 +330,7 @@ Ast_node* small_stmt(void)
 		tree = do_while_stmt();
 		break;
 	default:
-		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "不符合语法规则的符号 '%s'", tokens_type[tok.token]);
+		expect_error(tok.line, tok.col, EXPECT_SET_STMT_FIRST, tok.token, tok.int_value);
 		diag_panic = 1;
 		return NULL;
 	}
@@ -344,15 +342,23 @@ Ast_node* compound_statement(void)
 {
 	Ast_node* left=NULL;
 	Ast_node* tree;
+	int before_line, before_col, before_token;
+	int nested;
 
 	//读取左大括号
 	L_big();
+	//块起始不匹配则放弃本块，避免把块外记号误当块内语句
+	if (diag_panic)
+		return left;
 	while (1)
 	{
+		before_line = tok.line;
+		before_col = tok.col;
+		before_token = tok.token;
 		//文件结束仍未闭合块，停止解析以避免死循环
 		if (tok.token == end)
 		{
-			diag_error(line, col, E201_EXPECTED_TOKEN, "语句块未闭合，期望 '}'");
+			expect_error(tok.line, tok.col, EXPECT_ONE(R_big_bracket), tok.token, tok.int_value);
 			diag_panic = 1;
 			return left;
 		}
@@ -366,8 +372,18 @@ Ast_node* compound_statement(void)
 			return left;
 		}
 		
-		tree = small_stmt();
-		if (tree != NULL && (tree->op == A_print_op || tree->op == A_assign_op))
+		//恐慌恢复后残留的块起始记号，按嵌套语句块解析，避免反复报同一处
+		nested = 0;
+		if (tok.token == L_big_bracket)
+		{
+			tree = compound_statement();
+			nested = 1;
+		}
+		else
+			tree = small_stmt();
+		//恐慌态下不再补分号，避免对同一个残留记号连报假错
+		if (!diag_panic && !nested && tree != NULL &&
+			(tree->op == A_print_op || tree->op == A_assign_op))
 		{
 			semi();
 		}
@@ -384,6 +400,9 @@ Ast_node* compound_statement(void)
 				left = make_node(A_glue, left, NULL, tree, 0, tree->line, tree->col);
 			}
 		}
+		//一轮下来记号没动，说明同步点无人消费，强制前进以免死循环
+		if (tok.token == before_token && tok.line == before_line && tok.col == before_col)
+			tok = scan();
 	}
 }
 
@@ -392,7 +411,10 @@ Ast_node* function(void)
 {
 	//读取void
 	int vline = tok.line; int vcol = tok.col;//记录 void 的位置
-	match(void_op, "void");
+	match(void_op, EXPECT_SET_FUNC_START);
+	//函数头不匹配时直接放弃，避免对残留记号连报假错
+	if (diag_panic)
+		return NULL;
 
 	//变量名
 	ident();
