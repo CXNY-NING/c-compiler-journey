@@ -7,6 +7,8 @@ typedef struct Ast_node
 	struct Ast_node* left_node;//左子树
 	struct Ast_node* mid_node;
 	struct Ast_node* right_node;//右子树
+	int line;//所在行，暂填 0
+	int col;//所在列，按字符数计
 	union
 	{
 		int int_value;//存放的int值，若op为int，则这里存放对应值
@@ -37,13 +39,13 @@ enum Ast_op_type
 
 
 //建立Ast节点（二元）
-Ast_node* make_node(int op, Ast_node* left_node, Ast_node* mid_node, Ast_node* right_node, int value);
+Ast_node* make_node(int op, Ast_node* left_node, Ast_node* mid_node, Ast_node* right_node, int value, int line, int col);
 
 //建立Ast节点（零元）
-Ast_node* make_leaf(int op, int value);
+Ast_node* make_leaf(int op, int value, int line, int col);
 
 //建立Ast节点（一元）
-Ast_node* make_only(int op, Ast_node* left, int value);
+Ast_node* make_only(int op, Ast_node* left, int value, int line, int col);
 
 //释放Ast
 void destroy_Ast(Ast_node* root);

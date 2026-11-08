@@ -9,6 +9,8 @@ typedef struct token
 {
 	int token;//确定是哪一种表示符
 	int int_value;//若是数字，则记录下值
+	int line;//所在行
+	int col;//所在列，按字符数计
 }token;
 
 //对现有的标识符编号 

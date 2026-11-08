@@ -6,6 +6,7 @@
 #ifndef Data
 #define Data
 extern int line;//确定行数
+extern int col;//确定列数
 extern int Putback;//取回符号
 extern FILE* Target_file;//读取目标文件
 extern token tok;
@@ -15,7 +16,8 @@ extern FILE* Out_file;//输出文件
 extern char buffer[Buf_Max + 1];//缓存区
 #define Gsymnum 1024
 extern symbol_table Global_sym[Gsymnum];
-static int G_sym_num = 0;
+// 符号表已用数量，定义在 symbol.cpp
+extern int G_sym_num;
 extern int label;
 
 #endif // !Data

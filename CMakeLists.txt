@@ -29,6 +29,7 @@ set(CWJ_SOURCES
     Sub_C/gen.cpp
     Sub_C/stmt.cpp
     Sub_C/symbol.cpp
+    Sub_C/diag.cpp
     Sub_C/Parser.cpp
     Sub_C/Parser1.cpp
     Sub_C/Parser2.cpp

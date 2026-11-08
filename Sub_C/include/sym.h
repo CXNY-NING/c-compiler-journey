@@ -11,4 +11,7 @@ int find_sym(const char* name);
 
 //加入一个新的符号
 int add_new_sym(const char* name);
+
+//在符号表中找与 name 最相近的已声明名称，没有则返回 NULL
+const char* suggest_sym(const char* name);
 #endif // 

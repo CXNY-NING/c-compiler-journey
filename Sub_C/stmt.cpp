@@ -8,6 +8,34 @@
 #include"scanner.h"
 #include"sym.h"
 #include"stmt.h"
+#include"diag.h"
+
+//同步记号：语句起始关键字或块/表达式/结束边界，恐慌恢复时跳到这里
+static int is_sync_token(int t)
+{
+	switch (t) {
+	case print_op: case INT: case INT_ident: case if_op:
+	case while_op: case for_op: case do_op: case void_op:
+	case L_big_bracket: case L_bracket: case Semicolon:
+		return 1;
+	}
+	return 0;
+}
+
+//恐慌恢复：跳过记号直到遇到同步记号或文件结束，避免无限循环
+static void skip_to_sync(void)
+{
+	while (tok.token != end && tok.token != R_big_bracket)
+	{
+		if (is_sync_token(tok.token))
+		{
+			//停在同步记号之前，交回上层重新解析该结构（如 do/if 的语句体），不吞掉它
+			break;
+		}
+		tok = scan();
+	}
+	diag_panic = 0;//已回到同步点，解除恐慌态
+}
 
 //判断是否是我们所需要的
 void match(int type, const char* str)
@@ -18,16 +46,12 @@ void match(int type, const char* str)
 	}
 	else
 	{
+		//期望记号未出现：报告错误（带位置与期望名），进入恐慌态，不立即退出
 		if (tok.token != I_value)
-		{
-			fprintf(stderr, "error:未能找到期望的字符,%s, 期望：%s ,%d行\n", tokens_type[tok.token], str,line);
-		}
+			diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "期望 '%s'，但遇到 '%s'", str, tokens_type[tok.token]);
 		else
-		{
-			fprintf(stderr, "error:未能找到期望的字符,%d, 期望：%s ,%d行\n", tok.int_value, str,line);
-			
-		}
-		exit(1);
+			diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "期望 '%s'，但遇到整数 %d", str, tok.int_value);
+		diag_panic = 1;
 	}
 }
 //分号
@@ -71,11 +95,12 @@ Ast_node* print_stmt(void)
 	Ast_node* tree;
 	int reg;
 	//去确认第一个字符是print
+	int kwline = tok.line; int kwcol = tok.col;//记录 print 的位置
 	match(print_op, "print");
 
 	//读取这之后的表达式
 	tree = Prec_express(0);
-	tree=make_node(A_print_op, tree, NULL, NULL, 0);
+	tree=make_node(A_print_op, tree, NULL, NULL, 0, kwline, kwcol);
 	//释放树的内存占用
 	return tree;
 }
@@ -87,6 +112,9 @@ void var_declaration(void)
 	match(INT, "int");
 	//下一个是变量
 	ident();
+	//已在恐慌态则放弃本语句，交由 compound_statement 恢复
+	if (diag_panic)
+		return;
 	add_new_sym(buffer);
 	//转化为汇编语句
 	gen_globsym(buffer);
@@ -99,26 +127,36 @@ Ast_node* assignment_statement(void)
 	Ast_node* tree,*left,*right;
 	int id;
 	//确保以变量起手
+	int idline = tok.line; int idcol = tok.col;//记录变量的位置
 	ident();
+	//已在恐慌态则放弃本语句，交由 compound_statement 恢复
+	if (diag_panic)
+		return NULL;
 
 	//赋值之前确保，在符号表中，我们已经有了定义
 	if ((id=find_sym(buffer)) == -1)
 	{
-		fprintf(stderr, "error:该变量未定义,%s,%d行\n", buffer, line);
-		exit(1);
+		diag_error(idline, idcol, E300_UNDECLARED_ID, "变量 '%s' 未声明", buffer);
+		//拼写相近时补一条建议
+		const char* hint = suggest_sym(buffer);
+		if (hint)
+			diag_note(idline, idcol, 0, "是否想输入 '%s'？", hint);
+		diag_panic = 1;
+		return NULL;
 	}
 
 	//将变量放在右子树
-	right = make_leaf(A_Lident, id);
+	right = make_leaf(A_Lident, id, idline, idcol);
 
 	//读取=
+	int eqline = tok.line; int eqcol = tok.col;//记录 = 的位置
 	match(assign_op, "=");
 
 	//读取表达式
 	left = Prec_express(0);
 	
 	//建立赋值语句完整的语法树
-	tree = make_node(A_assign_op, left, NULL,right, 0);
+	tree = make_node(A_assign_op, left, NULL,right, 0, eqline, eqcol);
 
 	return tree;
 }
@@ -129,15 +167,18 @@ Ast_node* if_stmt(void)
 	Ast_node* left,*mid,*right=NULL;
 	
 	//匹配if
+	int ifline = tok.line; int ifcol = tok.col;//记录 if 的位置
 	match(if_op, "if");
 	L_small();
 	//计算判断表达式
 	left = Prec_express(0);
 	
-	if (left->op<A_equal_op || left->op>A_less_then_or_equal_op)
+	//恐慌态下左子树为占位节点，跳过该检查以免误报
+	if (!diag_panic && (left->op<A_equal_op || left->op>A_less_then_or_equal_op))
 	{
-		fprintf(stderr, "error:非法的标识符,%d行\n",line);
-		exit(1);
+		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "if 条件应为比较表达式");
+		diag_panic = 1;
+		return NULL;
 	}
 	R_small();
 	//再读取第一个语法块
@@ -150,7 +191,7 @@ Ast_node* if_stmt(void)
 		right = compound_statement();
 	}
 
-	left = make_node(A_if, left, mid, right, 0);
+	left = make_node(A_if, left, mid, right, 0, ifline, ifcol);
 	return left;
 }
 
@@ -158,6 +199,7 @@ Ast_node* if_stmt(void)
 Ast_node* while_stmt(void)
 {
 	//读取while字符
+	int whline = tok.line; int whcol = tok.col;//记录 while 的位置
 	match(while_op, "while");
 
 	//读取左括号
@@ -167,10 +209,12 @@ Ast_node* while_stmt(void)
 	//读取布尔表达式
 	condition = Prec_express(0);
 
-	if (condition->op<equal_op || condition->op>less_then_or_equal_op)
+	//恐慌态下条件为占位节点，跳过该检查以免误报
+	if (!diag_panic && (condition->op<equal_op || condition->op>less_then_or_equal_op))
 	{
-		fprintf(stderr, "error:在while语句建立的时候出现了表达式读取错误，请检查布尔表达式是否正确,%d行\n", line);
-		exit(1);
+		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "while 条件应为比较表达式");
+		diag_panic = 1;
+		return NULL;
 	}
 
 	//读取右括号
@@ -178,7 +222,7 @@ Ast_node* while_stmt(void)
 
 	Ast_node* stmt;
 	stmt = compound_statement();
-	Ast_node* res = make_node(A_while_op, condition, stmt, NULL, 0);
+	Ast_node* res = make_node(A_while_op, condition, stmt, NULL, 0, whline, whcol);
 
 	return res;
 }
@@ -188,6 +232,7 @@ Ast_node* while_stmt(void)
 Ast_node* for_stmt(void)
 {
 	//读取for (
+	int forline = tok.line; int forcol = tok.col;//记录 for 的位置
 	match(for_op, "for");
 	L_small();
 
@@ -210,12 +255,12 @@ Ast_node* for_stmt(void)
 	run_stmt = compound_statement();
 
 	//先将执行语句+后置条件打包起来,再将条件语句+它们以while的形式打包起来
-	run_stmt = make_node(A_glue, run_stmt, NULL, postop_stmt, 0);
-	run_stmt = make_node(A_while_op, condition, run_stmt, NULL, 0);
+	run_stmt = make_node(A_glue, run_stmt, NULL, postop_stmt, 0, forline, forcol);
+	run_stmt = make_node(A_while_op, condition, run_stmt, NULL, 0, forline, forcol);
 
 	//最后再将for打包起来
 	Ast_node* tree;
-	tree = make_node(A_glue, preop_stmt, NULL, run_stmt, 0);
+	tree = make_node(A_glue, preop_stmt, NULL, run_stmt, 0, forline, forcol);
 	return tree;
 }
 
@@ -223,6 +268,7 @@ Ast_node* for_stmt(void)
 Ast_node* do_while_stmt(void)
 {
 	//读取do
+	int doline = tok.line; int docol = tok.col;//记录 do 的位置
 	match(do_op, "do");
 
 	//读取循环体
@@ -236,10 +282,12 @@ Ast_node* do_while_stmt(void)
 	//读取判断条件
 	Ast_node *condition;
 	condition = Prec_express(0);
-	if (condition->op<equal_op || condition->op>less_then_or_equal_op)
+	//恐慌态下条件为占位节点，跳过该检查以免误报
+	if (!diag_panic && (condition->op<equal_op || condition->op>less_then_or_equal_op))
 	{
-		fprintf(stderr, "error:在do_while语句建立的时候出现了表达式读取错误，请检查布尔表达式是否正确,%d行\n", line);
-		exit(1);
+		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "do-while 条件应为比较表达式");
+		diag_panic = 1;
+		return NULL;
 	}
 
 	//右括号 ;
@@ -247,7 +295,7 @@ Ast_node* do_while_stmt(void)
 	semi();
 
 	Ast_node* tree;
-	tree = make_node(A_do, condition, run_stmt, NULL, 0);
+	tree = make_node(A_do, condition, run_stmt, NULL, 0, doline, docol);
 	return tree;
 }
 
@@ -262,6 +310,10 @@ Ast_node* small_stmt(void)
 		break;
 	case INT:
 		var_declaration();
+		tree = NULL;
+		break;
+	case Semicolon:
+		tok = scan();//吞掉孤立的分号，当作空语句，不报错
 		tree = NULL;
 		break;
 	case INT_ident:
@@ -280,8 +332,9 @@ Ast_node* small_stmt(void)
 		tree = do_while_stmt();
 		break;
 	default:
-		fprintf(stderr, "error:读取到不符合语法规则的符号, %s ,%d行\n", tokens_type[tok.token], line);
-		exit(1);
+		diag_error(tok.line, tok.col, E201_EXPECTED_TOKEN, "不符合语法规则的符号 '%s'", tokens_type[tok.token]);
+		diag_panic = 1;
+		return NULL;
 	}
 	return tree;
 }
@@ -296,6 +349,16 @@ Ast_node* compound_statement(void)
 	L_big();
 	while (1)
 	{
+		//文件结束仍未闭合块，停止解析以避免死循环
+		if (tok.token == end)
+		{
+			diag_error(line, col, E201_EXPECTED_TOKEN, "语句块未闭合，期望 '}'");
+			diag_panic = 1;
+			return left;
+		}
+		//处于恐慌态则先跳到同步点再继续
+		if (diag_panic)
+			skip_to_sync();
 		if (tok.token == R_big_bracket)
 		{
 			//只是一个空的大括号
@@ -318,7 +381,7 @@ Ast_node* compound_statement(void)
 			}
 			else
 			{
-				left = make_node(A_glue, left, NULL, tree, 0);
+				left = make_node(A_glue, left, NULL, tree, 0, tree->line, tree->col);
 			}
 		}
 	}
@@ -328,10 +391,14 @@ Ast_node* compound_statement(void)
 Ast_node* function(void)
 {
 	//读取void
+	int vline = tok.line; int vcol = tok.col;//记录 void 的位置
 	match(void_op, "void");
 
 	//变量名
 	ident();
+	//已在恐慌态则放弃函数签名解析，交由后续恢复，避免对残留名做符号表操作
+	if (diag_panic)
+		return NULL;
 	int name_point=add_new_sym(buffer);
 
 	//()
@@ -342,7 +409,7 @@ Ast_node* function(void)
 	Ast_node* tree = compound_statement();
 
 
-	tree = make_only(A_void, tree, name_point);
+	tree = make_only(A_void, tree, name_point, vline, vcol);
 	return tree;
 
 }

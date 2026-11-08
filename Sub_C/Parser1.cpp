@@ -30,7 +30,7 @@ Ast_node* add_express(void)
 		//先将高优先级的计算
 		right = mul_express();
 		//建立新的子树
-		left = make_node(op, left, NULL, right, 0);
+		left = make_node(op, left, NULL, right, 0, tok.line, tok.col);
 		//读取下一个字符
 		op = connect(tok.token);
 		//如果读到结束，那么表达式建立完成了
@@ -65,7 +65,7 @@ Ast_node* mul_express(void)
 	{
 		tok = scan();
 		right = Primary();
-		left = make_node(op, left, NULL, right, 0);
+		left = make_node(op, left, NULL, right, 0, tok.line, tok.col);
 		tok = scan();
 		op = connect(tok.token);
 		if (tok.token == end)

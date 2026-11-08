@@ -1,5 +1,6 @@
 ﻿#include"token.h"
 #include"data.h"
+#include"diag.h"
 #include<ctype.h>
 #include<string.h>
 #include<stdlib.h>
@@ -19,10 +20,22 @@ static int next(void)
 
 	//没有多读的情况，直接从已有的文本中在读取一个字符
 	cur = fgetc(Target_file);
-	//如果读到的这个字符是换行符，行数加一
 	if (cur == '\n')
 	{
+		//换行：行数加一，列回到行首
 		line++;
+		col = 0;
+	}
+	else if (cur == '\r')
+	{
+		//回车不计入列，等待随后的换行
+	}
+	else if (cur != EOF)
+	{
+		// UTF-8 延续字节（10xxxxxx）不计入列，其余每读一个字符列数加一
+		// 中文等多字节字符只算 1 列
+		if ((cur & 0xC0) != 0x80)
+			col++;
 	}
 	return cur;
 
@@ -99,8 +112,7 @@ static void collect_word(int cur, char* buf, int Max_len)
 		}
 		else
 		{
-			fprintf(stderr, "error:过长的名称,%d 行\n", line);
-			exit(1);
+			diag_fatal(line, col, E101_NAME_TOO_LONG, "名称过长（超过 %d 个字符）", Max_len - 1);
 		}
 	}
 
@@ -173,6 +185,8 @@ token scan(void)
 	int cur;
 	cur = skip();
 	token temp;
+	temp.line = line;
+	temp.col = col;
 
 	//判断符号
 	switch (cur)
@@ -249,6 +263,8 @@ token scan(void)
 			}
 			break;
 		case '!':
+		{
+			int bang_col = col;
 			cur = next();
 			if (cur == '=')
 			{
@@ -256,10 +272,10 @@ token scan(void)
 			}
 			else
 			{
-				fprintf(stderr, "error:出现了未曾设想到的字符，%c;期望：=\n", cur);
-				exit(1);
+				diag_fatal(line, bang_col, E100_UNEXPECTED_CHAR, "字符 '!' 后期望 '='，但遇到 '%c'", cur);
 			}
 			break;
+		}
 		default:
 			//如果是数字，则记录下完整的数字
 			if (isdigit(cur))
@@ -293,8 +309,7 @@ void scanf_file()
 		temp = scan();
 		if (temp.token == -1)
 		{
-			printf("第%d行: 无法识别的字符: %c",line,temp.int_value);
-			exit(1);
+			diag_fatal(temp.line, temp.col, E100_UNEXPECTED_CHAR, "无法识别的字符: '%c'", temp.int_value);
 		}
 		printf("第%d行: %s ",line, tokens_type[temp.token]);
 		if (temp.token == I_value)
