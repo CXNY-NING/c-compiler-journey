@@ -1,0 +1,4 @@
+tests/diag/cases/e201_condition.c:第5行，第7列: error: if 条件应为比较表达式，可用运算符：'=='、'!='、'>'、'>='、'<'、'<=' [E201]
+          if (a)
+               ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

@@ -1,0 +1,4 @@
+tests/diag/cases/e201_missing_ident.c:第3行，第6列: error: 期望 '标识符'，但遇到 ';' [E201]
+          int ;
+              ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

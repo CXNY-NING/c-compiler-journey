@@ -104,6 +104,35 @@ for diag_case in "$DIAG_CASES"/*.c; do
     fi
 done
 
+# ---- AC-04：期望记号集合必须包含正确记号 ----
+# 基线是 GBK 字节，记号名用 ASCII 单引号串，可直接按字节匹配
+AC04_CASES=(
+    "e201_missing_semi|';'"
+    "e201_stmt_start|'print'"
+    "e201_func_start|'void'"
+    "e201_missing_rparen|')'"
+    "e201_missing_lbrace|'{'"
+    "e201_unclosed_block|'}'"
+    "e201_expr_follow|'+'"
+)
+for ac_item in "${AC04_CASES[@]}"; do
+    ac_name=${ac_item%%|*}
+    ac_token=${ac_item#*|}
+    ac_err="$WORK/diag_$ac_name.err"
+    if [ ! -f "$ac_err" ]; then
+        echo "FAIL  AC-04/$ac_name  （缺少诊断输出）"
+        fail=$((fail + 1))
+        failed_list="$failed_list AC-04/$ac_name"
+    elif grep -Fq "$ac_token" "$ac_err"; then
+        echo "PASS  AC-04/$ac_name"
+        pass=$((pass + 1))
+    else
+        echo "FAIL  AC-04/$ac_name  （期望集合未包含 $ac_token）"
+        fail=$((fail + 1))
+        failed_list="$failed_list AC-04/$ac_name"
+    fi
+done
+
 echo
 echo "=============================="
 echo "通过 $pass   失败 $fail"
