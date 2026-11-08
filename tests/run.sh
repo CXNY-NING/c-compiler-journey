@@ -68,6 +68,42 @@ for case_file in "$ROOT"/tests/cases/input*; do
     fi
 done
 
+# ---- 诊断输出回归：按原始字节比对 stderr ----
+DIAG_CASES="$ROOT/tests/diag/cases"
+DIAG_GOLDEN="$ROOT/tests/diag/expected"
+for diag_case in "$DIAG_CASES"/*.c; do
+    [ -e "$diag_case" ] || continue
+    dname=$(basename "$diag_case" .c)
+    drel="tests/diag/cases/$(basename "$diag_case")"
+    dbase="$DIAG_GOLDEN/$dname.err"
+    derr="$WORK/diag_$dname.err"
+
+    # 诊断字符串为 GBK、源码原文为 UTF-8，基线含混合编码，必须用字节比较
+    ( cd "$ROOT" && "$CWJ" "$drel" -o "build/testout/diag_out.s" >/dev/null 2>"$derr" )
+    rc=$?
+
+    if [ $rc -eq 0 ]; then
+        echo "FAIL  diag/$dname  （错误用例却编译成功）"
+        fail=$((fail + 1))
+        failed_list="$failed_list diag/$dname"
+        continue
+    fi
+
+    if [ ! -f "$dbase" ]; then
+        echo "SKIP  diag/$dname  （缺少诊断基线：$dbase）"
+        continue
+    fi
+
+    if cmp -s "$derr" "$dbase"; then
+        echo "PASS  diag/$dname"
+        pass=$((pass + 1))
+    else
+        echo "FAIL  diag/$dname  （诊断输出与基线不一致）"
+        fail=$((fail + 1))
+        failed_list="$failed_list diag/$dname"
+    fi
+done
+
 echo
 echo "=============================="
 echo "通过 $pass   失败 $fail"

@@ -1,0 +1,303 @@
+tests/diag/cases/e_limit.c:第3行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 1;
+          ^
+tests/diag/cases/e_limit.c:第4行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 2;
+          ^
+tests/diag/cases/e_limit.c:第5行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 3;
+          ^
+tests/diag/cases/e_limit.c:第6行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 4;
+          ^
+tests/diag/cases/e_limit.c:第7行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 5;
+          ^
+tests/diag/cases/e_limit.c:第8行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 6;
+          ^
+tests/diag/cases/e_limit.c:第9行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 7;
+          ^
+tests/diag/cases/e_limit.c:第10行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 8;
+          ^
+tests/diag/cases/e_limit.c:第11行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 9;
+          ^
+tests/diag/cases/e_limit.c:第12行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 10;
+          ^
+tests/diag/cases/e_limit.c:第13行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 11;
+          ^
+tests/diag/cases/e_limit.c:第14行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 12;
+          ^
+tests/diag/cases/e_limit.c:第15行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 13;
+          ^
+tests/diag/cases/e_limit.c:第16行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 14;
+          ^
+tests/diag/cases/e_limit.c:第17行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 15;
+          ^
+tests/diag/cases/e_limit.c:第18行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 16;
+          ^
+tests/diag/cases/e_limit.c:第19行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 17;
+          ^
+tests/diag/cases/e_limit.c:第20行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 18;
+          ^
+tests/diag/cases/e_limit.c:第21行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 19;
+          ^
+tests/diag/cases/e_limit.c:第22行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 20;
+          ^
+tests/diag/cases/e_limit.c:第23行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 21;
+          ^
+tests/diag/cases/e_limit.c:第24行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 22;
+          ^
+tests/diag/cases/e_limit.c:第25行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 23;
+          ^
+tests/diag/cases/e_limit.c:第26行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 24;
+          ^
+tests/diag/cases/e_limit.c:第27行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 25;
+          ^
+tests/diag/cases/e_limit.c:第28行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 26;
+          ^
+tests/diag/cases/e_limit.c:第29行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 27;
+          ^
+tests/diag/cases/e_limit.c:第30行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 28;
+          ^
+tests/diag/cases/e_limit.c:第31行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 29;
+          ^
+tests/diag/cases/e_limit.c:第32行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 30;
+          ^
+tests/diag/cases/e_limit.c:第33行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 31;
+          ^
+tests/diag/cases/e_limit.c:第34行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 32;
+          ^
+tests/diag/cases/e_limit.c:第35行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 33;
+          ^
+tests/diag/cases/e_limit.c:第36行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 34;
+          ^
+tests/diag/cases/e_limit.c:第37行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 35;
+          ^
+tests/diag/cases/e_limit.c:第38行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 36;
+          ^
+tests/diag/cases/e_limit.c:第39行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 37;
+          ^
+tests/diag/cases/e_limit.c:第40行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 38;
+          ^
+tests/diag/cases/e_limit.c:第41行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 39;
+          ^
+tests/diag/cases/e_limit.c:第42行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 40;
+          ^
+tests/diag/cases/e_limit.c:第43行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 41;
+          ^
+tests/diag/cases/e_limit.c:第44行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 42;
+          ^
+tests/diag/cases/e_limit.c:第45行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 43;
+          ^
+tests/diag/cases/e_limit.c:第46行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 44;
+          ^
+tests/diag/cases/e_limit.c:第47行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 45;
+          ^
+tests/diag/cases/e_limit.c:第48行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 46;
+          ^
+tests/diag/cases/e_limit.c:第49行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 47;
+          ^
+tests/diag/cases/e_limit.c:第50行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 48;
+          ^
+tests/diag/cases/e_limit.c:第51行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 49;
+          ^
+tests/diag/cases/e_limit.c:第52行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 50;
+          ^
+tests/diag/cases/e_limit.c:第53行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 51;
+          ^
+tests/diag/cases/e_limit.c:第54行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 52;
+          ^
+tests/diag/cases/e_limit.c:第55行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 53;
+          ^
+tests/diag/cases/e_limit.c:第56行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 54;
+          ^
+tests/diag/cases/e_limit.c:第57行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 55;
+          ^
+tests/diag/cases/e_limit.c:第58行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 56;
+          ^
+tests/diag/cases/e_limit.c:第59行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 57;
+          ^
+tests/diag/cases/e_limit.c:第60行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 58;
+          ^
+tests/diag/cases/e_limit.c:第61行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 59;
+          ^
+tests/diag/cases/e_limit.c:第62行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 60;
+          ^
+tests/diag/cases/e_limit.c:第63行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 61;
+          ^
+tests/diag/cases/e_limit.c:第64行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 62;
+          ^
+tests/diag/cases/e_limit.c:第65行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 63;
+          ^
+tests/diag/cases/e_limit.c:第66行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 64;
+          ^
+tests/diag/cases/e_limit.c:第67行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 65;
+          ^
+tests/diag/cases/e_limit.c:第68行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 66;
+          ^
+tests/diag/cases/e_limit.c:第69行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 67;
+          ^
+tests/diag/cases/e_limit.c:第70行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 68;
+          ^
+tests/diag/cases/e_limit.c:第71行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 69;
+          ^
+tests/diag/cases/e_limit.c:第72行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 70;
+          ^
+tests/diag/cases/e_limit.c:第73行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 71;
+          ^
+tests/diag/cases/e_limit.c:第74行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 72;
+          ^
+tests/diag/cases/e_limit.c:第75行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 73;
+          ^
+tests/diag/cases/e_limit.c:第76行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 74;
+          ^
+tests/diag/cases/e_limit.c:第77行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 75;
+          ^
+tests/diag/cases/e_limit.c:第78行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 76;
+          ^
+tests/diag/cases/e_limit.c:第79行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 77;
+          ^
+tests/diag/cases/e_limit.c:第80行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 78;
+          ^
+tests/diag/cases/e_limit.c:第81行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 79;
+          ^
+tests/diag/cases/e_limit.c:第82行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 80;
+          ^
+tests/diag/cases/e_limit.c:第83行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 81;
+          ^
+tests/diag/cases/e_limit.c:第84行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 82;
+          ^
+tests/diag/cases/e_limit.c:第85行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 83;
+          ^
+tests/diag/cases/e_limit.c:第86行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 84;
+          ^
+tests/diag/cases/e_limit.c:第87行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 85;
+          ^
+tests/diag/cases/e_limit.c:第88行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 86;
+          ^
+tests/diag/cases/e_limit.c:第89行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 87;
+          ^
+tests/diag/cases/e_limit.c:第90行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 88;
+          ^
+tests/diag/cases/e_limit.c:第91行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 89;
+          ^
+tests/diag/cases/e_limit.c:第92行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 90;
+          ^
+tests/diag/cases/e_limit.c:第93行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 91;
+          ^
+tests/diag/cases/e_limit.c:第94行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 92;
+          ^
+tests/diag/cases/e_limit.c:第95行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 93;
+          ^
+tests/diag/cases/e_limit.c:第96行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 94;
+          ^
+tests/diag/cases/e_limit.c:第97行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 95;
+          ^
+tests/diag/cases/e_limit.c:第98行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 96;
+          ^
+tests/diag/cases/e_limit.c:第99行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 97;
+          ^
+tests/diag/cases/e_limit.c:第100行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 98;
+          ^
+tests/diag/cases/e_limit.c:第101行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 99;
+          ^
+tests/diag/cases/e_limit.c:第102行，第2列: error: 变量 'zzzz' 未声明 [E300]
+          zzzz = 100;
+          ^
+tests/diag/cases/e_limit.c: 已达到 100 条错误上限，后续诊断不再显示
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s
+共报告 100 条错误，另有 5 条因达到上限未显示

@@ -1,0 +1,5 @@
+tests/diag/cases/e300_typo.c:第5行，第8列: error: 变量 'xianning' 未声明 [E300]
+          print xianning;
+                ^
+tests/diag/cases/e300_typo.c:第5行，第8列: note: 是否想输入 'xian'？
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s
