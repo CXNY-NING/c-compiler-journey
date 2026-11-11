@@ -24,7 +24,7 @@ static const int kDisplayOrder[TK_COUNT] = {
 	end
 };
 
-//文法按当前实现反推，不是完整 C
+//文法按当前实现反推
 //  program  -> function+ 文件结束
 //  function -> 'void' 标识符 '(' ')' 语句块
 //  语句块   -> '{' 语句* '}'
