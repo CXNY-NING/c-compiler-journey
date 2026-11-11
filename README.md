@@ -12,11 +12,13 @@
 | 项目 | 状态 |
 |---|---|
 | 教程章节 | 第 01 ~ 11 章 |
-| 代码规模 | 约 2000 行 C++ |
+| 代码规模 | 约 2800 行 C++（源文件 2428 行、头文件 349 行） |
 | 输出目标 | x86-64 GNU as 汇编（`.s`） |
-| 已支持 | 表达式与运算符优先级、变量、赋值、`if/else`、`while`、`for`、`do-while`、函数定义与调用 |
-| 自主扩展 | `do-while` 语句 |
-| 工程化 | 单库目录结构、UTF-8 源码统一、GCC/Clang/MSVC 三工具链构建、golden 快照回归测试 |
+| 语言特性 | 表达式与运算符优先级、变量、赋值、`if/else`、`while`、`for`、`do-while`、函数定义与调用 |
+| 自主扩展 | `do-while` 语句、诊断系统、命令行接口 |
+| 诊断能力 | 行列定位（列号按 UTF-8 字符数）、四级诊断与 E1xx/E2xx/E3xx/W4xx 错误码、源码上下文与 `^` 指示、拼写建议、FIRST/FOLLOW 期望记号集合、多错误报告与语句级恐慌恢复、有错不产出汇编 |
+| 命令行 | `-o <文件>` 指定汇编输出（默认 `out.s`）、`-h` / `--help` |
+| 工程化 | 单库目录结构、UTF-8 源码统一、GCC/Clang/MSVC 三工具链构建、汇编快照与诊断输出双层回归测试 |
 
 ## 目录结构
 
@@ -26,8 +28,9 @@ Sub_C/              主工作库：日常改代码全在这里
   *.cpp             源文件
   Sub_C.sln         Visual Studio 解决方案
 tests/
-  cases/            测试用例输入
-  expected/         golden 快照（期望输出）
+  cases/            汇编快照用例输入
+  expected/         golden 快照（期望汇编）
+  diag/             诊断回归用例与基线
   run.sh            回归测试脚本
 build.sh            命令行构建（MinGW / GCC / Clang）
 CMakeLists.txt      跨平台构建（CMake / CI / VS「打开文件夹」）
@@ -43,13 +46,22 @@ CMakeLists.txt      跨平台构建（CMake / CI / VS「打开文件夹」）
 ```
 
 使用 Visual Studio：打开 `Sub_C/Sub_C.sln`，工具栏选 `x64` + `Debug`，按 F5。
-生成的汇编落在 `Sub_C/out.s`。
 
 使用 CMake：
 
 ```bash
 cmake -S . -B build-cmake && cmake --build build-cmake
 ```
+
+## 命令行用法
+
+```bash
+./build/cwj.exe [-o 输出文件] 输入文件
+./build/cwj.exe --help
+```
+
+默认的汇编输出文件是当前工作目录下的 `out.s`，可用 `-o` 改写。
+源文件出错时诊断写到 stderr，包含文件名、行列、错误码、源码行与指示位置；有错误则不生成 `.s`，进程以非 0 退出。
 
 ## 运行生成的程序
 
@@ -61,10 +73,18 @@ gcc -o out out.s && ./out
 
 ## 回归测试
 
-`tests/run.sh` 采用 golden 快照比对：对每个 `tests/cases/*` 运行编译器，
-将生成的汇编与 `tests/expected/*.s` 逐字节比对。
+`tests/run.sh` 比对两类基线：
 
-新增语言特性后，确认差异符合预期，用新输出更新对应快照即可。
+| 基线 | 内容 | 比对方式 |
+|---|---|---|
+| `tests/expected/*.s` | 正确程序的汇编输出 | 文本逐字节比对 |
+| `tests/diag/expected/*.err` | 错误程序的诊断输出 | 原始字节比对（`cmp -s`） |
+
+诊断基线是 GBK 诊断字符串与 UTF-8 源码原文的混合编码，不要转码或修改行尾；
+`^` 按终端显示宽度对齐（Tab 展开到 8 列边界、东亚宽字符算 2 列），诊断行里的列号仍按 UTF-8 字符数统计。
+脚本另含 7 条期望集合断言（AC-04）。当前共 24 项，全部通过。
+
+新增语言特性或改动诊断措辞后，确认差异符合预期，再用新输出更新对应基线。
 
 ## 许可
 
