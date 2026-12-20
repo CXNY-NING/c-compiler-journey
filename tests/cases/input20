@@ -1,0 +1,18 @@
+void main()
+{
+	char a;
+	char *b;
+	char c;
+	int d;
+	int *e;
+	int f;
+	a=18;
+	b=&a;
+	c=*b;
+	print c;
+	d=12;
+	e=&d;
+	f=*e;
+	print f;
+	return;
+}

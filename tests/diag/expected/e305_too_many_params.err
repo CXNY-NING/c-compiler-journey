@@ -1,0 +1,4 @@
+tests/diag/cases/e305_too_many_params.c:第10行，第5列: error: 函数最多支持 64 个形参 [E305]
+      int a65
+      ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

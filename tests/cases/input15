@@ -1,0 +1,17 @@
+void empty()
+{
+}
+
+void main()
+{
+	int a;
+	a=1;
+	if (a < 2)
+	{
+	}
+	while (a < 0)
+	{
+	}
+	empty();
+	return;
+}

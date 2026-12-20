@@ -1,0 +1,4 @@
+tests/diag/cases/bad_array_bound.c:第2行，第15列: error: 数组需要完整元素类型、1 至 65536 个元素且占用不超过 16 MiB [E308]
+      int empty[0];
+                ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

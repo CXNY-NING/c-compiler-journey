@@ -1,0 +1,24 @@
+int value;
+
+int read_global() {
+    return value;
+}
+
+int main() {
+    char bytes[2];
+    int value, other;
+    int *ptr, **slot;
+    ptr = &value;
+    slot = &ptr;
+    **slot = -7;
+    print value;
+    *slot = &other;
+    *ptr = -19;
+    print *(&*ptr);
+    print read_global();
+    bytes[0] = 250;
+    bytes[1] = 11;
+    print bytes[0];
+    print bytes[1];
+    return 0;
+}

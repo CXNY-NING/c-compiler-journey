@@ -1,0 +1,7 @@
+tests/diag/cases/bad_argument_type.c:第4行，第17列: error: 函数 'read' 的第 1 个实参类型不兼容 [E308]
+      return read(byte);
+                  ^
+tests/diag/cases/bad_argument_type.c:第2行，第1列: error: 函数 'main' 的返回类型不是 void，但函数体内没有 return 语句 [E303]
+  int main() {
+  ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

@@ -1,0 +1,4 @@
+tests/diag/cases/bad_prototype.c:第2行，第1列: error: 函数 'f' 的声明与此前不一致 [E308]
+  int f(char n) { return n; }
+  ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

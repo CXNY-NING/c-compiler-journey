@@ -1,0 +1,29 @@
+enum Color { BLACK, GREEN = 6, BLUE };
+typedef int Count;
+struct Pair { char k; long n; int list[2]; };
+struct List { struct List *next; int value; };
+union Word { int value; char low; };
+struct Pair table[2];
+int main() {
+    struct Pair local;
+    struct Pair *ptr;
+    struct List one;
+    struct List two;
+    union Word value;
+    Count amount;
+    ptr = &local;
+    local.k = 'R';
+    ptr->n = 41;
+    ptr->list[1] = 9;
+    table[1].n = ptr->n + 1;
+    one.next = &two;
+    one.next->value = BLUE;
+    value.value = 258;
+    amount = value.low;
+    print ptr->k;
+    print table[1].n;
+    print local.list[1];
+    print two.value;
+    print amount;
+    return 0;
+}

@@ -1,0 +1,10 @@
+void main()
+{
+	int i;
+	int n;
+	n=3;
+	for(i=5;i>n;i=i-1)
+	{
+		print i;
+	}
+}

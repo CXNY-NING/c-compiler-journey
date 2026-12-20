@@ -1,4 +1,4 @@
-tests/diag/cases/e201_missing_ident.c:µÚ3ĞĞ£¬µÚ6ÁĞ: error: ÆÚÍû '±êÊ¶·û'£¬µ«Óöµ½ ';' [E201]
+tests/diag/cases/e201_missing_ident.c:ç¬¬3è¡Œï¼Œç¬¬6åˆ—: error: æœŸæœ› 'æ ‡è¯†ç¬¦'ï¼Œä½†é‡åˆ° ';' [E201]
           int ;
               ^
-±àÒëÒò´íÎóÎ´Íê³É£¬Î´Éú³É»ã±àÎÄ¼ş build/testout/diag_out.s
+ç¼–è¯‘å› é”™è¯¯æœªå®Œæˆï¼Œæœªç”Ÿæˆæ±‡ç¼–æ–‡ä»¶ build/testout/diag_out.s

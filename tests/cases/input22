@@ -1,0 +1,26 @@
+int printf(char* format, ...);
+int global, another;
+long values[4];
+char letters[3];
+int main() {
+    int local[3], *ptr;
+    long *wide;
+    char *text;
+    another = 5;
+    global = another;
+    ptr = local;
+    *(ptr + 1) = global + 4;
+    wide = values;
+    wide[2] = 3000000000;
+    print local[1];
+    printf("%ld\n", values[2]);
+    print (wide + 3) - wide;
+    letters[1] = 'Q';
+    print letters[1];
+    text = "A\nB\0C";
+    print text[0];
+    print text[1];
+    print text[3];
+    print text[4];
+    return 0;
+}

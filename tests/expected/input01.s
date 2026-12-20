@@ -1,3 +1,4 @@
+	.section	.note.GNU-stack,"",@progbits
 	.text
 .LC0:
 	.string	"%d\n"
@@ -15,73 +16,74 @@ printint:
 	leave
 	ret
 
-	.comm	xian,8,8
-	.comm	ning,8,8
 	.text
 	.globl	main
 	.type	main,@function
 main:
 	pushq 	%rbp
 	movq	%rsp,%rbp
+	subq	$16, %rsp
 	movq	$5,%r8
-	movq	%r8, xian(%rip)
+	movl	%r8d, -8(%rbp)
 	movq	$2,%r8
 	movq	$3,%r9
 	addq	%r8,%r9
-	movq	%r9, ning(%rip)
-	movq	xian(%rip), %r8
-	movq	ning(%rip), %r9
+	movl	%r9d, -16(%rbp)
+	movslq	-8(%rbp), %r8
+	movslq	-16(%rbp), %r9
 	movq	$1,%r10
 	addq	%r9,%r10
 	cmpq	%r10,%r8
-	jle	L1
-	movq	xian(%rip), %r8
-	movq	ning(%rip), %r9
+	jle	L2
+	movslq	-8(%rbp), %r8
+	movslq	-16(%rbp), %r9
 	addq	%r8,%r9
 	movq	%r9, %rdi
 	call	printint
-	jmp	L2
-L1:
-	movq	xian(%rip), %r8
-	movq	ning(%rip), %r9
+	jmp	L3
+L2:
+	movslq	-8(%rbp), %r8
+	movslq	-16(%rbp), %r9
 	subq	%r9,%r8
 	movq	%r8, %rdi
 	call	printint
-L2:
-	movq	$0,%r8
-	movq	%r8, ning(%rip)
-	movq	$7,%r8
-	movq	%r8, xian(%rip)
 L3:
-	movq	xian(%rip), %r8
-	movq	ning(%rip), %r9
-	cmpq	%r9,%r8
-	jle	L4
-	movq	ning(%rip), %r8
-	movq	%r8, %rdi
-	call	printint
-	movq	ning(%rip), %r8
-	movq	$1,%r9
-	addq	%r8,%r9
-	movq	%r9, ning(%rip)
-	jmp	L3
-L4:
-	movq	$7,%r8
-	movq	%r8, xian(%rip)
 	movq	$0,%r8
-	movq	%r8, ning(%rip)
-L5:
-	movq	ning(%rip), %r8
-	movq	$1,%r9
-	addq	%r8,%r9
-	movq	%r9, ning(%rip)
-	movq	ning(%rip), %r8
+	movl	%r8d, -16(%rbp)
+	movq	$7,%r8
+	movl	%r8d, -8(%rbp)
+L4:
+	movslq	-8(%rbp), %r8
+	movslq	-16(%rbp), %r9
+	cmpq	%r9,%r8
+	jle	L5
+	movslq	-16(%rbp), %r8
 	movq	%r8, %rdi
 	call	printint
-	movq	xian(%rip), %r8
-	movq	ning(%rip), %r9
+	movslq	-16(%rbp), %r8
+	movq	$1,%r9
+	addq	%r8,%r9
+	movl	%r9d, -16(%rbp)
+	jmp	L4
+L5:
+	movq	$7,%r8
+	movl	%r8d, -8(%rbp)
+	movq	$0,%r8
+	movl	%r8d, -16(%rbp)
+L6:
+	movslq	-16(%rbp), %r8
+	movq	$1,%r9
+	addq	%r8,%r9
+	movl	%r9d, -16(%rbp)
+	movslq	-16(%rbp), %r8
+	movq	%r8, %rdi
+	call	printint
+	movslq	-8(%rbp), %r8
+	movslq	-16(%rbp), %r9
 	cmpq	%r9,%r8
-	jl	L5
-	movl $0, %eax
-	popq     %rbp
+	jl	L6
+L1:
+	movl	$0, %eax
+	movq	%rbp, %rsp
+	popq	%rbp
 	ret

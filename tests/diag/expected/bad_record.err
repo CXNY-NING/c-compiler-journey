@@ -1,0 +1,4 @@
+tests/diag/cases/bad_record.c:第1行，第1列: error: 复合类型为空、成员类型未完成或布局过大 [E308]
+  struct Node { struct Node child; };
+  ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

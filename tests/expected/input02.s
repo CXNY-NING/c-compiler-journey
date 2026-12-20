@@ -1,3 +1,4 @@
+	.section	.note.GNU-stack,"",@progbits
 	.text
 .LC0:
 	.string	"%d\n"
@@ -15,29 +16,31 @@ printint:
 	leave
 	ret
 
-	.comm	i,8,8
 	.text
 	.globl	main
 	.type	main,@function
 main:
 	pushq 	%rbp
 	movq	%rsp,%rbp
+	subq	$16, %rsp
 	movq	$1,%r8
-	movq	%r8, i(%rip)
-L1:
-	movq	i(%rip), %r8
+	movl	%r8d, -8(%rbp)
+L2:
+	movslq	-8(%rbp), %r8
 	movq	$10,%r9
 	cmpq	%r9,%r8
-	jg	L2
-	movq	i(%rip), %r8
+	jg	L3
+	movslq	-8(%rbp), %r8
 	movq	%r8, %rdi
 	call	printint
-	movq	i(%rip), %r8
+	movslq	-8(%rbp), %r8
 	movq	$1,%r9
 	addq	%r8,%r9
-	movq	%r9, i(%rip)
-	jmp	L1
-L2:
-	movl $0, %eax
-	popq     %rbp
+	movl	%r9d, -8(%rbp)
+	jmp	L2
+L3:
+L1:
+	movl	$0, %eax
+	movq	%rbp, %rsp
+	popq	%rbp
 	ret

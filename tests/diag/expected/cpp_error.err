@@ -1,0 +1,7 @@
+tests/diag/cases/cpp_bad.h:第2行，第12列: error: 变量 'unknown' 未声明 [E300]
+      return unknown;
+             ^
+tests/diag/cases/cpp_error.c:第1行，第1列: error: 函数 'get_value' 的返回类型不是 void，但函数体内没有 return 语句 [E303]
+  #include "cpp_bad.h"
+  ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

@@ -1,9 +1,8 @@
+void no_value() { return; }
 void main ()
 {
-	int a;
-	a=1;
-	if (a)
+	if (no_value())
 	{
-		print a;
+		print 1;
 	}
 }

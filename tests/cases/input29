@@ -1,0 +1,18 @@
+struct Box { char mark; long total; int values[2]; };
+union Word { int value; char low; };
+struct Box boxes[2];
+
+int check_layout(struct Box *items, union Word *word);
+
+int main() {
+    union Word word;
+    boxes[0].mark = 'R';
+    boxes[0].total = 3000000001;
+    boxes[1].values[1] = -42;
+    word.value = 258;
+    print check_layout(boxes, &word);
+    print boxes[1].total;
+    print boxes[1].values[0];
+    print word.low;
+    return 0;
+}

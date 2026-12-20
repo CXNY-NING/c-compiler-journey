@@ -1,2 +1,2 @@
-tests/diag/cases/e201_unclosed_block.c:µÚ5ĞĞ£¬µÚ0ÁĞ: error: ÆÚÍû '}'£¬µ«Óöµ½ 'ÎÄ¼ş½áÊø' [E201]
-±àÒëÒò´íÎóÎ´Íê³É£¬Î´Éú³É»ã±àÎÄ¼ş build/testout/diag_out.s
+tests/diag/cases/e201_unclosed_block.c:ç¬¬5è¡Œï¼Œç¬¬0åˆ—: error: æœŸæœ› '}'ï¼Œä½†é‡åˆ° 'æ–‡ä»¶ç»“æŸ' [E201]
+ç¼–è¯‘å› é”™è¯¯æœªå®Œæˆï¼Œæœªç”Ÿæˆæ±‡ç¼–æ–‡ä»¶ build/testout/diag_out.s

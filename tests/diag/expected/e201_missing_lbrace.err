@@ -1,4 +1,4 @@
-tests/diag/cases/e201_missing_lbrace.c:µÚ5ĞĞ£¬µÚ13ÁĞ: error: ÆÚÍû '{'£¬µ«Óöµ½ 'print' [E201]
+tests/diag/cases/e201_missing_lbrace.c:ç¬¬5è¡Œï¼Œç¬¬13åˆ—: error: æœŸæœ› '{'ï¼Œä½†é‡åˆ° 'print' [E201]
           if (a < 3) print a;
                      ^
-±àÒëÒò´íÎóÎ´Íê³É£¬Î´Éú³É»ã±àÎÄ¼ş build/testout/diag_out.s
+ç¼–è¯‘å› é”™è¯¯æœªå®Œæˆï¼Œæœªç”Ÿæˆæ±‡ç¼–æ–‡ä»¶ build/testout/diag_out.s

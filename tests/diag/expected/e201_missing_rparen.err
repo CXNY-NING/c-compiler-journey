@@ -1,4 +1,4 @@
-tests/diag/cases/e201_missing_rparen.c:µÚ6ĞĞ£¬µÚ2ÁĞ: error: ÆÚÍû ')'£¬µ«Óöµ½ '{' [E201]
+tests/diag/cases/e201_missing_rparen.c:ç¬¬6è¡Œï¼Œç¬¬2åˆ—: error: æœŸæœ› ')'ï¼Œä½†é‡åˆ° '{' [E201]
           {
           ^
-±àÒëÒò´íÎóÎ´Íê³É£¬Î´Éú³É»ã±àÎÄ¼ş build/testout/diag_out.s
+ç¼–è¯‘å› é”™è¯¯æœªå®Œæˆï¼Œæœªç”Ÿæˆæ±‡ç¼–æ–‡ä»¶ build/testout/diag_out.s

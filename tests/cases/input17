@@ -1,0 +1,13 @@
+long add(long a, long b)
+{
+	return a+b;
+}
+
+void main()
+{
+	long l;
+	l=100;
+	print l;
+	print add(l, 23);
+	return;
+}

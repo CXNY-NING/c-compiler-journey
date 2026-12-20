@@ -1,0 +1,23 @@
+name: build-and-test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build Sub_C
+        run: ./build.sh
+      - name: Check snapshots and diagnostics
+        run: ./tests/run.sh
+      - name: Link and execute generated programs
+        run: ./tests/run_native.sh
+      - name: Check examples and the expected error
+        run: ./examples/run_examples.sh

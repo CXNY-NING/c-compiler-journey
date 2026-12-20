@@ -1,6 +1,6 @@
 void main ()
 {
-	int xian;
-	xian=5;
-	print xianning;
+	int left;
+	left=5;
+	print leftover;
 }

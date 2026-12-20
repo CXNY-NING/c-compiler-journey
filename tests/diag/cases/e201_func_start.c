@@ -1,1 +1,1 @@
-int x;
+print 1;

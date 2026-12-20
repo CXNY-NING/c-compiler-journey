@@ -1,303 +1,303 @@
-tests/diag/cases/e_limit.c:µÚ3ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬3è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 1;
           ^
-tests/diag/cases/e_limit.c:µÚ4ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬4è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 2;
           ^
-tests/diag/cases/e_limit.c:µÚ5ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬5è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 3;
           ^
-tests/diag/cases/e_limit.c:µÚ6ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬6è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 4;
           ^
-tests/diag/cases/e_limit.c:µÚ7ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬7è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 5;
           ^
-tests/diag/cases/e_limit.c:µÚ8ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬8è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 6;
           ^
-tests/diag/cases/e_limit.c:µÚ9ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬9è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 7;
           ^
-tests/diag/cases/e_limit.c:µÚ10ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬10è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 8;
           ^
-tests/diag/cases/e_limit.c:µÚ11ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬11è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 9;
           ^
-tests/diag/cases/e_limit.c:µÚ12ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬12è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 10;
           ^
-tests/diag/cases/e_limit.c:µÚ13ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬13è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 11;
           ^
-tests/diag/cases/e_limit.c:µÚ14ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬14è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 12;
           ^
-tests/diag/cases/e_limit.c:µÚ15ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬15è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 13;
           ^
-tests/diag/cases/e_limit.c:µÚ16ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬16è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 14;
           ^
-tests/diag/cases/e_limit.c:µÚ17ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬17è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 15;
           ^
-tests/diag/cases/e_limit.c:µÚ18ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬18è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 16;
           ^
-tests/diag/cases/e_limit.c:µÚ19ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬19è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 17;
           ^
-tests/diag/cases/e_limit.c:µÚ20ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬20è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 18;
           ^
-tests/diag/cases/e_limit.c:µÚ21ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬21è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 19;
           ^
-tests/diag/cases/e_limit.c:µÚ22ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬22è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 20;
           ^
-tests/diag/cases/e_limit.c:µÚ23ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬23è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 21;
           ^
-tests/diag/cases/e_limit.c:µÚ24ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬24è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 22;
           ^
-tests/diag/cases/e_limit.c:µÚ25ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬25è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 23;
           ^
-tests/diag/cases/e_limit.c:µÚ26ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬26è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 24;
           ^
-tests/diag/cases/e_limit.c:µÚ27ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬27è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 25;
           ^
-tests/diag/cases/e_limit.c:µÚ28ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬28è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 26;
           ^
-tests/diag/cases/e_limit.c:µÚ29ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬29è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 27;
           ^
-tests/diag/cases/e_limit.c:µÚ30ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬30è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 28;
           ^
-tests/diag/cases/e_limit.c:µÚ31ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬31è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 29;
           ^
-tests/diag/cases/e_limit.c:µÚ32ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬32è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 30;
           ^
-tests/diag/cases/e_limit.c:µÚ33ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬33è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 31;
           ^
-tests/diag/cases/e_limit.c:µÚ34ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬34è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 32;
           ^
-tests/diag/cases/e_limit.c:µÚ35ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬35è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 33;
           ^
-tests/diag/cases/e_limit.c:µÚ36ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬36è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 34;
           ^
-tests/diag/cases/e_limit.c:µÚ37ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬37è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 35;
           ^
-tests/diag/cases/e_limit.c:µÚ38ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬38è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 36;
           ^
-tests/diag/cases/e_limit.c:µÚ39ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬39è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 37;
           ^
-tests/diag/cases/e_limit.c:µÚ40ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬40è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 38;
           ^
-tests/diag/cases/e_limit.c:µÚ41ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬41è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 39;
           ^
-tests/diag/cases/e_limit.c:µÚ42ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬42è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 40;
           ^
-tests/diag/cases/e_limit.c:µÚ43ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬43è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 41;
           ^
-tests/diag/cases/e_limit.c:µÚ44ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬44è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 42;
           ^
-tests/diag/cases/e_limit.c:µÚ45ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬45è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 43;
           ^
-tests/diag/cases/e_limit.c:µÚ46ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬46è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 44;
           ^
-tests/diag/cases/e_limit.c:µÚ47ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬47è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 45;
           ^
-tests/diag/cases/e_limit.c:µÚ48ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬48è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 46;
           ^
-tests/diag/cases/e_limit.c:µÚ49ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬49è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 47;
           ^
-tests/diag/cases/e_limit.c:µÚ50ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬50è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 48;
           ^
-tests/diag/cases/e_limit.c:µÚ51ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬51è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 49;
           ^
-tests/diag/cases/e_limit.c:µÚ52ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬52è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 50;
           ^
-tests/diag/cases/e_limit.c:µÚ53ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬53è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 51;
           ^
-tests/diag/cases/e_limit.c:µÚ54ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬54è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 52;
           ^
-tests/diag/cases/e_limit.c:µÚ55ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬55è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 53;
           ^
-tests/diag/cases/e_limit.c:µÚ56ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬56è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 54;
           ^
-tests/diag/cases/e_limit.c:µÚ57ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬57è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 55;
           ^
-tests/diag/cases/e_limit.c:µÚ58ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬58è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 56;
           ^
-tests/diag/cases/e_limit.c:µÚ59ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬59è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 57;
           ^
-tests/diag/cases/e_limit.c:µÚ60ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬60è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 58;
           ^
-tests/diag/cases/e_limit.c:µÚ61ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬61è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 59;
           ^
-tests/diag/cases/e_limit.c:µÚ62ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬62è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 60;
           ^
-tests/diag/cases/e_limit.c:µÚ63ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬63è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 61;
           ^
-tests/diag/cases/e_limit.c:µÚ64ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬64è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 62;
           ^
-tests/diag/cases/e_limit.c:µÚ65ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬65è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 63;
           ^
-tests/diag/cases/e_limit.c:µÚ66ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬66è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 64;
           ^
-tests/diag/cases/e_limit.c:µÚ67ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬67è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 65;
           ^
-tests/diag/cases/e_limit.c:µÚ68ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬68è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 66;
           ^
-tests/diag/cases/e_limit.c:µÚ69ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬69è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 67;
           ^
-tests/diag/cases/e_limit.c:µÚ70ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬70è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 68;
           ^
-tests/diag/cases/e_limit.c:µÚ71ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬71è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 69;
           ^
-tests/diag/cases/e_limit.c:µÚ72ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬72è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 70;
           ^
-tests/diag/cases/e_limit.c:µÚ73ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬73è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 71;
           ^
-tests/diag/cases/e_limit.c:µÚ74ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬74è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 72;
           ^
-tests/diag/cases/e_limit.c:µÚ75ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬75è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 73;
           ^
-tests/diag/cases/e_limit.c:µÚ76ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬76è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 74;
           ^
-tests/diag/cases/e_limit.c:µÚ77ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬77è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 75;
           ^
-tests/diag/cases/e_limit.c:µÚ78ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬78è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 76;
           ^
-tests/diag/cases/e_limit.c:µÚ79ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬79è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 77;
           ^
-tests/diag/cases/e_limit.c:µÚ80ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬80è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 78;
           ^
-tests/diag/cases/e_limit.c:µÚ81ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬81è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 79;
           ^
-tests/diag/cases/e_limit.c:µÚ82ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬82è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 80;
           ^
-tests/diag/cases/e_limit.c:µÚ83ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬83è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 81;
           ^
-tests/diag/cases/e_limit.c:µÚ84ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬84è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 82;
           ^
-tests/diag/cases/e_limit.c:µÚ85ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬85è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 83;
           ^
-tests/diag/cases/e_limit.c:µÚ86ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬86è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 84;
           ^
-tests/diag/cases/e_limit.c:µÚ87ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬87è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 85;
           ^
-tests/diag/cases/e_limit.c:µÚ88ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬88è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 86;
           ^
-tests/diag/cases/e_limit.c:µÚ89ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬89è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 87;
           ^
-tests/diag/cases/e_limit.c:µÚ90ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬90è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 88;
           ^
-tests/diag/cases/e_limit.c:µÚ91ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬91è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 89;
           ^
-tests/diag/cases/e_limit.c:µÚ92ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬92è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 90;
           ^
-tests/diag/cases/e_limit.c:µÚ93ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬93è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 91;
           ^
-tests/diag/cases/e_limit.c:µÚ94ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬94è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 92;
           ^
-tests/diag/cases/e_limit.c:µÚ95ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬95è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 93;
           ^
-tests/diag/cases/e_limit.c:µÚ96ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬96è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 94;
           ^
-tests/diag/cases/e_limit.c:µÚ97ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬97è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 95;
           ^
-tests/diag/cases/e_limit.c:µÚ98ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬98è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 96;
           ^
-tests/diag/cases/e_limit.c:µÚ99ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬99è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 97;
           ^
-tests/diag/cases/e_limit.c:µÚ100ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬100è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 98;
           ^
-tests/diag/cases/e_limit.c:µÚ101ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬101è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 99;
           ^
-tests/diag/cases/e_limit.c:µÚ102ĞĞ£¬µÚ2ÁĞ: error: ±äÁ¿ 'zzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e_limit.c:ç¬¬102è¡Œï¼Œç¬¬2åˆ—: error: å˜é‡ 'zzzz' æœªå£°æ˜ [E300]
           zzzz = 100;
           ^
-tests/diag/cases/e_limit.c: ÒÑ´ïµ½ 100 Ìõ´íÎóÉÏÏŞ£¬ºóĞøÕï¶Ï²»ÔÙÏÔÊ¾
-±àÒëÒò´íÎóÎ´Íê³É£¬Î´Éú³É»ã±àÎÄ¼ş build/testout/diag_out.s
-¹²±¨¸æ 100 Ìõ´íÎó£¬ÁíÓĞ 5 ÌõÒò´ïµ½ÉÏÏŞÎ´ÏÔÊ¾
+tests/diag/cases/e_limit.c: å·²è¾¾åˆ° 100 æ¡é”™è¯¯ä¸Šé™ï¼Œåç»­è¯Šæ–­ä¸å†æ˜¾ç¤º
+ç¼–è¯‘å› é”™è¯¯æœªå®Œæˆï¼Œæœªç”Ÿæˆæ±‡ç¼–æ–‡ä»¶ build/testout/diag_out.s
+å…±æŠ¥å‘Š 100 æ¡é”™è¯¯ï¼Œå¦æœ‰ 5 æ¡å› è¾¾åˆ°ä¸Šé™æœªæ˜¾ç¤º

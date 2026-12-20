@@ -1,8 +1,8 @@
-tests/diag/cases/multi_error.c:µÚ10ĞĞ£¬µÚ2ÁĞ: error: ÆÚÍû ';'£¬µ«Óöµ½ '}' [E201]
+tests/diag/cases/multi_error.c:ç¬¬10è¡Œï¼Œç¬¬2åˆ—: error: æœŸæœ› ';'ï¼Œä½†é‡åˆ° '}' [E201]
           }
           ^
-tests/diag/cases/multi_error.c:µÚ13ĞĞ£¬µÚ9ÁĞ: error: ±äÁ¿ 'xianning' Î´ÉùÃ÷ [E300]
-                  print xianning;
+tests/diag/cases/multi_error.c:ç¬¬13è¡Œï¼Œç¬¬9åˆ—: error: å˜é‡ 'leftover' æœªå£°æ˜ [E300]
+                  print leftover;
                         ^
-tests/diag/cases/multi_error.c:µÚ13ĞĞ£¬µÚ9ÁĞ: note: ÊÇ·ñÏëÊäÈë 'xian'£¿
-±àÒëÒò´íÎóÎ´Íê³É£¬Î´Éú³É»ã±àÎÄ¼ş build/testout/diag_out.s
+tests/diag/cases/multi_error.c:ç¬¬13è¡Œï¼Œç¬¬9åˆ—: note: æ˜¯å¦æƒ³è¾“å…¥ 'left'ï¼Ÿ
+ç¼–è¯‘å› é”™è¯¯æœªå®Œæˆï¼Œæœªç”Ÿæˆæ±‡ç¼–æ–‡ä»¶ build/testout/diag_out.s

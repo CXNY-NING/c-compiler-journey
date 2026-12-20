@@ -1,4 +1,4 @@
-tests/diag/cases/e201_func_start.c:µÚ1ĞĞ£¬µÚ1ÁĞ: error: ÆÚÍûÒÔÏÂ¼ÇºÅÖ®Ò»£º'void'¡¢'ÎÄ¼ş½áÊø'£¬µ«Óöµ½ 'int' [E201]
-  int x;
+tests/diag/cases/e201_func_start.c:ç¬¬1è¡Œï¼Œç¬¬1åˆ—: error: æœŸæœ›ä»¥ä¸‹è®°å·ä¹‹ä¸€ï¼š'void'ã€'int'ã€'char'ã€'long'ã€'struct'ã€'union'ã€'enum'ã€'typedef'ã€'æ–‡ä»¶ç»“æŸ'ï¼Œä½†é‡åˆ° 'print' [E201]
+  print 1;
   ^
-±àÒëÒò´íÎóÎ´Íê³É£¬Î´Éú³É»ã±àÎÄ¼ş build/testout/diag_out.s
+ç¼–è¯‘å› é”™è¯¯æœªå®Œæˆï¼Œæœªç”Ÿæˆæ±‡ç¼–æ–‡ä»¶ build/testout/diag_out.s

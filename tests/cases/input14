@@ -1,0 +1,25 @@
+int fac(int n)
+{
+	if (n <= 1)
+	{
+		return 1;
+	}
+	return n*fac(n-1);
+}
+
+char bump(char c)
+{
+	c=c+1;
+	return c;
+}
+
+void main()
+{
+	int r;
+	char c;
+	r=fac(5);
+	print r;
+	c=bump(254);
+	print c;
+	return;
+}

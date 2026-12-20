@@ -1,27 +1,27 @@
 void main ()
 {
-	int xian;
-	int ning;
-	xian=5;
-	ning=2+3;
-	if(xian>ning+1)
+	int left;
+	int step;
+	left=5;
+	step=2+3;
+	if(left>step+1)
 	{
-		print xian+ning;
+		print left+step;
 	}
 	else
 	{
-		print xian-ning;
+		print left-step;
 	}
-	ning=0;
-	for(xian=7;xian>ning;ning=ning+1)
+	step=0;
+	for(left=7;left>step;step=step+1)
 	{
-		print ning;
+		print step;
 	}
-	xian=7;
-	ning=0;
+	left=7;
+	step=0;
 	do
 	{
-		ning=ning+1;
-		print ning;
-	}while(xian<ning);
+		step=step+1;
+		print step;
+	}while(left<step);
 }

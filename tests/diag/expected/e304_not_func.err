@@ -1,0 +1,4 @@
+tests/diag/cases/e304_not_func.c:第8行，第2列: error: 函数 'f' 不能作为变量赋值 [E304]
+          f=1;
+          ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

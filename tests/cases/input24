@@ -1,0 +1,19 @@
+int wide(int a, int b, int c, int d, int e, int f, int g, int h);
+int printf(char* format, ...);
+int add(int value) { return value + 10; }
+int main() {
+    print 100 + wide(1, 2, 3, 4, add(5), 6, 7, add(8));
+    printf("%d %d %d %d %d %d %d\n", 1, 2, 3, 4, 5, 6, 7);
+    return 0;
+}
+int wide(int a, int b, int c, int d, int e, int f, int g, int h) {
+    print a;
+    print b;
+    print c;
+    print d;
+    print e;
+    print f;
+    print g;
+    print h;
+    return g + h;
+}

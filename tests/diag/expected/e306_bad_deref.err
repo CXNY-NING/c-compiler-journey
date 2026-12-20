@@ -1,0 +1,4 @@
+tests/diag/cases/e306_bad_deref.c:第5行，第8列: error: '*' 的操作数必须是指针 [E306]
+          print *a;
+                ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

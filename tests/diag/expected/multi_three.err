@@ -1,0 +1,10 @@
+tests/diag/cases/multi_three.c:第5行，第2列: error: 变量 'leftover' 未声明 [E300]
+          leftover=2;
+          ^
+tests/diag/cases/multi_three.c:第7行，第2列: error: 期望 ';'，但遇到 '标识符' [E201]
+          a=4;
+          ^
+tests/diag/cases/multi_three.c:第9行，第2列: error: 期望 ')'，但遇到 '{' [E201]
+          {
+          ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s

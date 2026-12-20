@@ -1,0 +1,3 @@
+tests/diag/cases/bad_literal.c:第1行，第20列: fatal error: 字面量未闭合或过长 [E100]
+  int main() { print "not closed; }
+                     ^

@@ -1,4 +1,4 @@
-tests/diag/cases/e300_undeclared.c:µÚ5ĞĞ£¬µÚ8ÁĞ: error: ±äÁ¿ 'zzzzz' Î´ÉùÃ÷ [E300]
+tests/diag/cases/e300_undeclared.c:ç¬¬5è¡Œï¼Œç¬¬8åˆ—: error: å˜é‡ 'zzzzz' æœªå£°æ˜ [E300]
           print zzzzz;
                 ^
-±àÒëÒò´íÎóÎ´Íê³É£¬Î´Éú³É»ã±àÎÄ¼ş build/testout/diag_out.s
+ç¼–è¯‘å› é”™è¯¯æœªå®Œæˆï¼Œæœªç”Ÿæˆæ±‡ç¼–æ–‡ä»¶ build/testout/diag_out.s

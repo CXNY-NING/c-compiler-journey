@@ -1,0 +1,21 @@
+int add(int a, int b)
+{
+	return a+b;
+}
+
+int sum3(int a, int b, int c)
+{
+	return a+b+c;
+}
+
+void main()
+{
+	int r;
+	r = 1 + add(2, 3);
+	print r;
+	r = 1 + add(2, 3) * add(4, 5);
+	print r;
+	r = sum3(1, add(2, 3), add(4, 5));
+	print r;
+	return;
+}

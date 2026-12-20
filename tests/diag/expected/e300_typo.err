@@ -1,5 +1,5 @@
-tests/diag/cases/e300_typo.c:µÚ5ĞĞ£¬µÚ8ÁĞ: error: ±äÁ¿ 'xianning' Î´ÉùÃ÷ [E300]
-          print xianning;
+tests/diag/cases/e300_typo.c:ç¬¬5è¡Œï¼Œç¬¬8åˆ—: error: å˜é‡ 'leftover' æœªå£°æ˜ [E300]
+          print leftover;
                 ^
-tests/diag/cases/e300_typo.c:µÚ5ĞĞ£¬µÚ8ÁĞ: note: ÊÇ·ñÏëÊäÈë 'xian'£¿
-±àÒëÒò´íÎóÎ´Íê³É£¬Î´Éú³É»ã±àÎÄ¼ş build/testout/diag_out.s
+tests/diag/cases/e300_typo.c:ç¬¬5è¡Œï¼Œç¬¬8åˆ—: note: æ˜¯å¦æƒ³è¾“å…¥ 'left'ï¼Ÿ
+ç¼–è¯‘å› é”™è¯¯æœªå®Œæˆï¼Œæœªç”Ÿæˆæ±‡ç¼–æ–‡ä»¶ build/testout/diag_out.s

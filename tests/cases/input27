@@ -1,0 +1,9 @@
+#include "cpp_control.h"
+int main() {
+    int i;
+    int total;
+    total = 0;
+    for (i = 0; i < RUNS; i++) { total = total + STEP; }
+    print total;
+    return 0;
+}

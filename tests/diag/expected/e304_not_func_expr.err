@@ -1,0 +1,4 @@
+tests/diag/cases/e304_not_func_expr.c:第8行，第8列: error: 函数 'f' 需要参数列表 [E304]
+          print f;
+                ^
+编译因错误未完成，未生成汇编文件 build/testout/diag_out.s
