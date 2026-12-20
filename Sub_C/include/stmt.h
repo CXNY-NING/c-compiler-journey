@@ -1,5 +1,8 @@
 ﻿#ifndef Stmt
 #define Stmt
+#include"expect.h"
+
+void match(int type, const ExpectSet& set);
 
 //输出语句
 Ast_node* print_stmt(void);
@@ -16,6 +19,9 @@ Ast_node* for_stmt(void);
 //简单语句
 Ast_node* small_stmt(void);
 Ast_node* compound_statement(void);
+
+//return 语句
+Ast_node* return_stmt(void);
 
 //函数
 Ast_node* function(void);

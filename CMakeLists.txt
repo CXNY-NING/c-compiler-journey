@@ -20,7 +20,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # 源文件
 # 注：Parser.cpp / Parser1.cpp / Parser2.cpp 沿袭教程阶段划分，非按职责切分，
-#     属待重构项（FR-I-3.1）。三者均参与构建，缺一即链接失败。
+#     属待重构项。三者均参与构建，缺一即链接失败。
 set(CWJ_SOURCES
     Sub_C/main.cpp
     Sub_C/scan.cpp
@@ -29,6 +29,7 @@ set(CWJ_SOURCES
     Sub_C/gen.cpp
     Sub_C/stmt.cpp
     Sub_C/symbol.cpp
+    Sub_C/types.cpp
     Sub_C/diag.cpp
     Sub_C/expect.cpp
     Sub_C/Parser.cpp
@@ -39,20 +40,16 @@ set(CWJ_SOURCES
 add_executable(cwj ${CWJ_SOURCES})
 target_include_directories(cwj PRIVATE Sub_C/include)
 
-# 源码统一 UTF-8（带 BOM）。Windows 控制台为 GBK 代码页，故执行字符集转 GBK，
-# 避免 printf 的中文诊断信息乱码；Linux 下保持 UTF-8。
-if(WIN32 AND CMAKE_CXX_COMPILER_ID MATCHES "GNU")
-    target_compile_options(cwj PRIVATE
-        -finput-charset=UTF-8
-        -fexec-charset=GBK)
+# 源码与可执行字符集统一为 UTF-8，四个工具链输出同一份字节。
+# Windows 控制台代码页由 main 在启动时设为 65001，不再依赖 GBK 转换。
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(cwj PRIVATE -finput-charset=UTF-8)
 endif()
 
 if(MSVC)
-    # 只声明「源码是 UTF-8」，不指定执行字符集。
-    # 若用 /utf-8（等价于 source+execution 都是 UTF-8），中文诊断会以 UTF-8
-    # 字节输出，而 Windows 控制台默认代码页是 GBK（936），结果就是乱码。
-    # 保持执行字符集为系统 ANSI（中文 Windows 即 GBK），与 Sub_C.vcxproj 一致。
-    target_compile_options(cwj PRIVATE /source-charset:utf-8)
+    # MSVC 默认按系统 ANSI（中文 Windows 即 GBK）生成窄字符串字面量，
+    # 这里显式改成 UTF-8，与 GNU 工具链保持一致。
+    target_compile_options(cwj PRIVATE /source-charset:utf-8 /execution-charset:utf-8)
     target_compile_definitions(cwj PRIVATE _CRT_SECURE_NO_WARNINGS)
 endif()
 

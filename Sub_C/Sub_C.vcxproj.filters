@@ -45,6 +45,15 @@
     <ClCompile Include="symbol.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="diag.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="expect.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="types.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Parser.h">
@@ -71,6 +80,12 @@
     <ClInclude Include="include\token.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="include\diag.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\expect.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="out.s">
@@ -80,5 +95,54 @@
       <Filter>资源文件</Filter>
     </None>
     <None Include="..\tests\cases\input01" />
+    <None Include="..\tests\cases\input02" />
+    <None Include="..\tests\cases\input04" />
+    <None Include="..\tests\cases\input05" />
+    <None Include="..\tests\cases\input06" />
+    <None Include="..\tests\cases\input07" />
+    <None Include="..\tests\cases\input08" />
+    <None Include="..\tests\cases\input09" />
+    <None Include="..\tests\cases\input10" />
+    <None Include="..\tests\cases\input11" />
+    <None Include="..\tests\cases\input12" />
+    <None Include="..\tests\cases\input13" />
+    <None Include="..\tests\cases\input14" />
+    <None Include="..\tests\cases\input15" />
+    <None Include="..\tests\cases\input16" />
+    <None Include="..\tests\cases\input17" />
+    <None Include="..\tests\cases\input18" />
+    <None Include="..\tests\cases\input19" />
+    <None Include="..\tests\cases\input20" />
+    <None Include="..\tests\cases\input21" />
+    <None Include="..\tests\cases\input22">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\tests\cases\input23">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\tests\cases\input24">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\tests\cases\input25">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\tests\cases\input26">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\tests\cases\input27">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\tests\cases\input27.options">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\tests\cases\input28">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\tests\cases\input29">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\tests\cases\input30">
+      <Filter>资源文件</Filter>
+    </None>
   </ItemGroup>
 </Project>

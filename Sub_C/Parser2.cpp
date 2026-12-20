@@ -16,30 +16,27 @@
 	计算，不仅设计量小，同时，方便后期扩展。
 */
 
-//首先，定义一些基础的优先级
+struct BinaryOperator { int ast; int precedence; };
 
-static int OpPrec[] = {
-						0,//end
-						20,20,//+ -
-						30,30,// * /
-						10,10,//== !=
-						10,10,10,10// lt,le,gt,ge
-					  };//end  +  - * / 优先级依次递增
-
-//绑定优先级
-static int connect_Prec(token T)
+static BinaryOperator binary_operator(int token)
 {
-	if (T.token >= end && T.token < I_value)
+	switch (token)
 	{
-		return OpPrec[T.token];
+	case log_or: return {A_logor, 1};
+	case log_and: return {A_logand, 2};
+	case bit_or: return {A_bitor, 3};
+	case bit_xor: return {A_bitxor, 4};
+	case AMPER: return {A_bitand, 5};
+	case equal_op: case not_equal_op: return {token, 6};
+	case great_then_op: case great_then_or_equal_op:
+	case less_then_op: case less_then_or_equal_op: return {token, 7};
+	case shift_left: return {A_shl, 8};
+	case shift_right: return {A_shr, 8};
+	case add_op: case sub_op: return {token, 9};
+	case mul_op: case div_op: return {token, 10};
+	case remainder_op: return {A_rem, 10};
+	default: return {0, 0};
 	}
-	//恐慌态下返回低优先级，使表达式解析安全退出
-	if (diag_panic)
-		return 0;
-	//正常解析不应到达此处：报告错误并进入恐慌态，不立即退出
-	expect_error(line, col, EXPECT_SET_EXPR_FOLLOW, T.token, T.int_value);
-	diag_panic = 1;
-	return 0;
 }
 
 //表达式结束符：除 ; ) } 外，语句起始关键字与块起始 { 也不会合法地跟在表达式之后。
@@ -47,56 +44,37 @@ static int connect_Prec(token T)
 static int is_expr_end(int t)
 {
 	switch (t) {
-	case end: case Semicolon: case R_bracket: case R_big_bracket:
-	case print_op: case INT: case INT_ident: case if_op:
-	case while_op: case for_op: case do_op: case else_op: case void_op:
-	case L_big_bracket:
+	case end: case Semicolon: case R_bracket: case R_square: case R_big_bracket: case COMMA:
+	case print_op: case INT: case CHAR: case LONG: case INT_ident: case if_op:
+	case while_op: case for_op: case do_op: case else_op: case void_op: case RETURN:
+	case L_big_bracket: case STRUCT: case UNION: case ENUM:
+	case BREAK: case CONTINUE: case SWITCH: case CASE: case DEFAULT: case COLON:
 		return 1;
 	}
 	return 0;
 }
 
-//传入一个优先级，通过这个优先级，判断，我们读取的这一部分是高还是低优先级
+// Consume left-associative binary operators according to C precedence.
 Ast_node* Prec_express(int low_Prec)
 {
-	Ast_node* left, * right;
-	int op;
-	int now_Prec;
-	int opline, opcol;//运算符的位置
-
-	//已在恐慌态则返回一个占位叶子，避免对占位节点做解引用
 	if (diag_panic)
 		return make_leaf(A_I_value, 0, tok.line, tok.col);
-
-	//先完成对数字的读取
-	left = Primary();
-
-	//在观察符号
-	tok = scan();
-	//表达式结束符：; ) } 以及语句起始关键字、块起始 { 都不可能合法地跟在表达式后，遇到即结束
-	if (is_expr_end(tok.token))
+	Ast_node* left = prefix();
+	while (!diag_panic && !is_expr_end(tok.token))
 	{
-		return left;//读完了 ;
-	}
-	op = connect(tok.token);
-	opline = tok.line; opcol = tok.col;//记录运算符的位置
-	now_Prec = connect_Prec(tok);
-
-	while (now_Prec > low_Prec)
-	{
-		tok = scan();
-		right = Prec_express(now_Prec);
-		
-		//再链接回来
-		left = make_node(op, left, NULL,right, 0, opline, opcol);
-		//表达式结束符同样包含语句关键字与 {，遇之交回上层处理
-		if (is_expr_end(tok.token))
+		const BinaryOperator op = binary_operator(tok.token);
+		if (!op.ast)
 		{
-			return left;
+			expect_error(line, col, EXPECT_SET_EXPR_FOLLOW, tok.token, tok.int_value);
+			diag_panic = 1;
+			break;
 		}
-		op = connect(tok.token);
-		opline = tok.line; opcol = tok.col;//记录运算符的位置
-		now_Prec = connect_Prec(tok);
+		if (op.precedence <= low_Prec)
+			break;
+		const int line = tok.line, col = tok.col;
+		tok = scan();
+		Ast_node* right = Prec_express(op.precedence);
+		left = typed_binary(op.ast, left, right, line, col);
 	}
 	return left;
 }

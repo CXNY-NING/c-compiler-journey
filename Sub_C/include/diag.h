@@ -46,6 +46,16 @@ void diag_report(int line, int col, DiagLevel level, int code,const char *fmt, .
 #define E201_EXPECTED_TOKEN  201   //语法：期望某记号
 #define E202_USAGE           202   //命令行：用法错误
 #define E300_UNDECLARED_ID   300   //语义：未声明的标识符
+#define E301_DUPLICATE       301   //语义：同一作用域内重复定义
+#define E302_CALL_ARITY      302   //语义：实参个数与形参不符
+#define E303_RETURN_MISMATCH 303   //语义：return 与函数返回类型不符
+#define E304_NOT_A_FUNC      304   //语义：标识符不是函数
+#define E305_TOO_MANY_PARAMS 305   //语义：形参个数超出调用约定支持
+#define E306_BAD_DEREF       306   //语义：解引用的操作数不是指针
+#define E307_BAD_ADDR        307   //语义：取地址的操作数不是变量
+#define E308_BAD_TYPE        308
+#define E309_BAD_LVALUE      309
+#define E310_BAD_CONTROL     310
 #define W400_REDUNDANT       400   //警告：保留区间示例
 
 #endif // !DIAG

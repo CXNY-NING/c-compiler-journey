@@ -3,10 +3,17 @@
 #include<stdlib.h>
 
 #include"data.h"
+#include"types.h"
+#include<string>
 
 static bool register_busy[4];
 static const char* register_list[] = { "%r8","%r9","%r10" ,"%r11" };
+static const char* dregister_list[] = { "%r8d","%r9d","%r10d" ,"%r11d" };
 static const char* bregister_list[] = { "%r8b","%r9b","%r10b" ,"%r11b" };
+
+//调用过程中已压栈的字节数：栈帧本身按 16 字节对齐，只有 push 会破坏对齐
+//嵌套调用（实参里再调用）时，外层压着的实参也算在内
+static int stack_bytes;
 
 //分配一个寄存器
 int alloc_reg(void)
@@ -83,41 +90,405 @@ int cg_div(int left_reg, int right_reg)
 	return left_reg;
 }
 //整数赋值
-int cg_int(int value)
+int cg_int(long long value)
 {
 	//先由寄存器分配得到一个寄存器
 	int reg = alloc_reg();
 
-	//输出代码
-	fprintf(Out_file, "\tmovq\t$%d,%s\n", value, register_list[reg]);
+	//输出代码；常量按 64 位输出，long 字面量才不会被截断
+	fprintf(Out_file, "\tmovq\t$%" CWJ_I64 ",%s\n", value, register_list[reg]);
 	
 	//再返回这个已经赋值后的寄存器名称
 	return reg;
 }
 
-//加载变量
-int cg_loadglob(const char* name)
+//按类型宽度把内存里的值读进 64 位寄存器
+//1 字节用 movzbq 零扩展，char 按无符号字节处理
+//4 字节用 movslq 符号扩展，int 是带符号类型，负值不能变成大正数
+//8 字节与指针用 movq
+static void cg_load_mem(const char* addr, int type, int reg)
 {
-	//得到一个寄存器
+	switch (type_size(type))
+	{
+	case 1:
+		fprintf(Out_file, "\tmovzbq\t%s, %s\n", addr, register_list[reg]);
+		break;
+	case 4:
+		fprintf(Out_file, "\tmovslq\t%s, %s\n", addr, register_list[reg]);
+		break;
+	default:
+		fprintf(Out_file, "\tmovq\t%s, %s\n", addr, register_list[reg]);
+		break;
+	}
+}
+
+//按类型宽度把寄存器写回内存，窄类型由 movb / movl 自动截断
+static void cg_store_mem(int reg, const char* addr, int type)
+{
+	switch (type_size(type))
+	{
+	case 1:
+		fprintf(Out_file, "\tmovb\t%s, %s\n", bregister_list[reg], addr);
+		break;
+	case 4:
+		fprintf(Out_file, "\tmovl\t%s, %s\n", dregister_list[reg], addr);
+		break;
+	default:
+		fprintf(Out_file, "\tmovq\t%s, %s\n", register_list[reg], addr);
+		break;
+	}
+}
+
+//加载局部变量
+int cg_loadlocal(int offset, int type)
+{
+	char addr[32];
 	int reg = alloc_reg();
 
-	//把变量放入寄存器
-	fprintf(Out_file, "\tmovq\t%s(%%rip), %s\n", name, register_list[reg]);
+	snprintf(addr, sizeof(addr), "%d(%%rbp)", offset);
+	cg_load_mem(addr, type, reg);
 	return reg;
 }
 
-//将值存入变量
-int cg_storeglob(int reg, const char* name)
+//把值存入局部变量
+int cg_storelocal(int reg, int offset, int type)
 {
-	//把变量
-	fprintf(Out_file, "\tmovq\t%s, %s(%%rip)\n", register_list[reg], name);
+	char addr[32];
+
+	snprintf(addr, sizeof(addr), "%d(%%rbp)", offset);
+	cg_store_mem(reg, addr, type);
 	return reg;
 }
 
-//建立符号表
-void cg_globsym(char* sym)
+//取局部变量的地址：栈槽本身就是地址，直接算出来
+int cg_address(int offset)
 {
-	fprintf(Out_file, "\t.comm\t%s,8,8\n", sym);
+	int reg = alloc_reg();
+
+	fprintf(Out_file, "\tleaq\t%d(%%rbp), %s\n", offset, register_list[reg]);
+	return reg;
+}
+
+//解引用：按被指向类型的宽度，把寄存器里的地址处的内容读回同一个寄存器
+int cg_deref(int reg, int type)
+{
+	char addr[16];
+
+	snprintf(addr, sizeof(addr), "(%s)", register_list[reg]);
+	cg_load_mem(addr, type, reg);
+	return reg;
+}
+
+int cg_string_address(const std::string& bytes, int id)
+{
+	fprintf(Out_file, "\t.pushsection\t.rodata\n.Lcwj_str%d:\n", id);
+	for (unsigned char byte : bytes)
+		fprintf(Out_file, "\t.byte\t%u\n", static_cast<unsigned int>(byte));
+	fprintf(Out_file, "\t.byte\t0\n\t.popsection\n");
+	int reg = alloc_reg();
+	fprintf(Out_file, "\tleaq\t.Lcwj_str%d(%%rip), %s\n", id, register_list[reg]);
+	return reg;
+}
+
+int cg_global_address(const char* name)
+{
+	int reg = alloc_reg();
+	fprintf(Out_file, "\tleaq\t%s(%%rip), %s\n", name, register_list[reg]);
+	return reg;
+}
+
+int cg_loadglobal(const char* name, int type)
+{
+	char addr[Buf_Max + 16];
+	snprintf(addr, sizeof(addr), "%s(%%rip)", name);
+	int reg = alloc_reg();
+	cg_load_mem(addr, type, reg);
+	return reg;
+}
+
+int cg_storeglobal(int reg, const char* name, int type)
+{
+	char addr[Buf_Max + 16];
+	snprintf(addr, sizeof(addr), "%s(%%rip)", name);
+	cg_store_mem(reg, addr, type);
+	return reg;
+}
+
+int cg_store_indirect(int value, int address, int type)
+{
+	char addr[16];
+	snprintf(addr, sizeof(addr), "(%s)", register_list[address]);
+	cg_store_mem(value, addr, type);
+	free_reg(address);
+	return value;
+}
+
+int cg_bitwise(int op, int left, int right, int type)
+{
+	switch (op)
+	{
+	case A_rem:
+		fprintf(Out_file, "\tmovq\t%s,%%rax\n\tcqo\n\tidivq\t%s\n\tmovq\t%%rdx,%s\n",
+			register_list[left], register_list[right], register_list[left]);
+		break;
+	case A_shl: case A_shr:
+		fprintf(Out_file, "\tmovb\t%s,%%cl\n", bregister_list[right]);
+		if (type == P_INT)
+			fprintf(Out_file, "\t%sl\t%%cl,%s\n\tmovslq\t%s,%s\n",
+				op == A_shl ? "sal" : "sar", dregister_list[left], dregister_list[left], register_list[left]);
+		else
+			fprintf(Out_file, "\t%sq\t%%cl,%s\n", op == A_shl ? "sal" : "sar", register_list[left]);
+		break;
+	default:
+		const char* instruction = op == A_bitand ? "andq" : op == A_bitor ? "orq" : "xorq";
+		fprintf(Out_file, "\t%s\t%s,%s\n", instruction, register_list[right], register_list[left]);
+	}
+	free_reg(right);
+	return left;
+}
+
+int cg_unary(int op, int reg)
+{
+	if (op == A_neg || op == A_invert)
+		fprintf(Out_file, "\t%s\t%s\n", op == A_neg ? "negq" : "notq", register_list[reg]);
+	else
+		fprintf(Out_file, "\ttestq\t%s,%s\n\t%s\t%s\n\tmovzbq\t%s,%s\n",
+			register_list[reg], register_list[reg], op == A_not ? "sete" : "setne",
+			bregister_list[reg], bregister_list[reg], register_list[reg]);
+	return reg;
+}
+
+void cg_jump_if(int reg, bool when_true, int target)
+{
+	fprintf(Out_file, "\ttestq\t%s,%s\n\t%s\tL%d\n",
+		register_list[reg], register_list[reg], when_true ? "jne" : "je", target);
+}
+
+void cg_case_jump(int reg, long long value, int target)
+{
+	int literal = cg_int(value);
+	fprintf(Out_file, "\tcmpq\t%s,%s\n\tje\tL%d\n",
+		register_list[literal], register_list[reg], target);
+	free_reg(literal);
+}
+
+void cg_move(int src, int dest)
+{
+	fprintf(Out_file, "\tmovq\t%s,%s\n", register_list[src], register_list[dest]);
+}
+
+int cg_update_at(int address, int type, int step, bool pre)
+{
+	int value = alloc_reg();
+	char operand[16];
+	snprintf(operand, sizeof(operand), "(%s)", register_list[address]);
+	if (!pre)
+		cg_load_mem(operand, type, value);
+	int size = type_size(type);
+	fprintf(Out_file, "\tadd%c\t$%d,%s\n", size == 1 ? 'b' : size == 4 ? 'l' : 'q', step, operand);
+	if (pre)
+		cg_load_mem(operand, type, value);
+	free_reg(address);
+	return value;
+}
+
+int cg_offset(int reg, int bytes)
+{
+	if (bytes)
+		fprintf(Out_file, "\taddq\t$%d,%s\n", bytes, register_list[reg]);
+	return reg;
+}
+
+int cg_scale(int reg, int size)
+{
+	fprintf(Out_file, "\timulq\t$%d,%s\n", size, register_list[reg]);
+	return reg;
+}
+
+void cg_global(const char* name, int type, int count)
+{
+	int width = type_size(type);
+	fprintf(Out_file, "\t.comm\t%s,%d,%d\n", name, width * (count ? count : 1), type_alignment(type));
+}
+
+//System V 的前六个整型参数寄存器
+static const char* arg_reg_list[] = { "%rdi", "%rsi", "%rdx", "%rcx", "%r8", "%r9" };
+static const char* darg_reg_list[] = { "%edi", "%esi", "%edx", "%ecx", "%r8d", "%r9d" };
+static const char* barg_reg_list[] = { "%dil", "%sil", "%dl", "%cl", "%r8b", "%r9b" };
+
+//把寄存器的值压栈，随后释放该寄存器
+void cg_push_reg(int reg)
+{
+	fprintf(Out_file, "\tpushq\t%s\n", register_list[reg]);
+	stack_bytes += 8;
+	free_reg(reg);
+}
+
+// Set up extra register or stack arguments while keeping the existing
+// left-to-right evaluation order and preserving live expression registers.
+static void cg_call_extended(const char* name, int nargs, bool variadic)
+{
+	const int reg_args = nargs < 6 ? nargs : 6;
+	const int stack_args = nargs - reg_args;
+	int saved[4], nsaved = 0;
+	for (int i = 0; i < 4; i++)
+		if (register_busy[i])
+			saved[nsaved++] = i;
+	int space = (stack_args + nsaved) * 8;
+	if ((stack_bytes + space) % 16)
+		space += 8;
+	if (space)
+		fprintf(Out_file, "\tsubq\t$%d, %%rsp\n", space);
+
+	for (int i = 0; i < nsaved; i++)
+		fprintf(Out_file, "\tmovq\t%s, %d(%%rsp)\n", register_list[saved[i]], (stack_args + i) * 8);
+	for (int i = 0; i < stack_args; i++)
+	{
+		fprintf(Out_file, "\tmovq\t%d(%%rsp), %%rax\n", space + (stack_args - 1 - i) * 8);
+		fprintf(Out_file, "\tmovq\t%%rax, %d(%%rsp)\n", i * 8);
+	}
+	for (int i = 0; i < reg_args; i++)
+		fprintf(Out_file, "\tmovq\t%d(%%rsp), %s\n", space + (nargs - 1 - i) * 8, arg_reg_list[i]);
+	if (variadic)
+		fprintf(Out_file, "\txorl\t%%eax, %%eax\n");
+	fprintf(Out_file, "\tcall\t%s\n", name);
+
+	for (int i = 0; i < nsaved; i++)
+		fprintf(Out_file, "\tmovq\t%d(%%rsp), %s\n", (stack_args + i) * 8, register_list[saved[i]]);
+	if (space + nargs * 8)
+		fprintf(Out_file, "\taddq\t$%d, %%rsp\n", space + nargs * 8);
+	stack_bytes -= nargs * 8;
+}
+
+//调用函数：实参已按从左到右的顺序压栈
+//先把栈里的实参弹到参数寄存器，再保存外层正在使用的寄存器，调用返回后恢复
+int cg_call(const char* name, int nargs, int ret_type, bool variadic)
+{
+	if (nargs > 4 || variadic)
+		cg_call_extended(name, nargs, variadic);
+	else
+	{
+		int saved[4];
+		int nsaved = 0;
+		int pad = 0;
+		int i;
+
+		//栈顶是最后一个实参，逆序弹到对应的参数寄存器
+		for (i = nargs - 1; i >= 0; i--)
+		{
+			fprintf(Out_file, "\tpopq\t%s\n", arg_reg_list[i]);
+			stack_bytes -= 8;
+		}
+
+		//被调函数可以随意使用 %r8-%r11，外层表达式的中间值要先存起来
+		for (i = 0; i < 4; i++)
+		{
+			if (register_busy[i])
+			{
+				saved[nsaved++] = i;
+				fprintf(Out_file, "\tpushq\t%s\n", register_list[i]);
+				stack_bytes += 8;
+			}
+		}
+		//调用点要求 16 字节对齐；已压栈字节数为奇数个 8 字节时补一格
+		if (stack_bytes % 16 != 0)
+		{
+			fprintf(Out_file, "\tsubq\t$8, %%rsp\n");
+			stack_bytes += 8;
+			pad = 1;
+		}
+
+		fprintf(Out_file, "\tcall\t%s\n", name);
+
+		//补位压在保存寄存器之后，恢复必须反序：先撤补位，再弹出寄存器
+		//顺序颠倒会让 popq 拿到补位的空闲栈内容，真正的中间值被 addq 丢掉
+		if (pad)
+		{
+			fprintf(Out_file, "\taddq\t$8, %%rsp\n");
+			stack_bytes -= 8;
+		}
+		//恢复外层寄存器的内容
+		for (i = nsaved - 1; i >= 0; i--)
+		{
+			fprintf(Out_file, "\tpopq\t%s\n", register_list[saved[i]]);
+			stack_bytes -= 8;
+		}
+
+	}
+
+	//返回值在 %rax；窄类型只保证低 8 位或低 32 位有效
+	//char 零扩展，int 符号扩展，否则返回负值会被当成大正数
+	int dest = alloc_reg();
+	switch (type_size(ret_type))
+	{
+	case 1:
+		fprintf(Out_file, "\tmovzbl\t%%al, %s\n", dregister_list[dest]);
+		break;
+	case 4:
+		fprintf(Out_file, "\tmovslq\t%%eax, %s\n", register_list[dest]);
+		break;
+	default:
+		fprintf(Out_file, "\tmovq\t%%rax, %s\n", register_list[dest]);
+		break;
+	}
+	return dest;
+}
+
+//return：把值放进 %rax，再跳到函数末尾
+void cg_return_value(int reg, int end_label, int type)
+{
+	if (reg >= 0)
+	{
+		switch (type_size(type))
+		{
+		case 1:
+			fprintf(Out_file, "\tmovzbl\t%s, %%eax\n", bregister_list[reg]);
+			break;
+		case 4:
+			fprintf(Out_file, "\tmovl\t%s, %%eax\n", dregister_list[reg]);
+			break;
+		default:
+			fprintf(Out_file, "\tmovq\t%s, %%rax\n", register_list[reg]);
+			break;
+		}
+	}
+	fprintf(Out_file, "\tjmp\tL%d\n", end_label);
+	free_all_reg();
+}
+
+//函数序言：开栈帧
+void cg_fun_frame(int size)
+{
+	if (size > 0)
+		fprintf(Out_file, "\tsubq\t$%d, %%rsp\n", size);
+}
+
+//把第 index 个形参从参数寄存器写进它的栈槽，宽度由形参类型决定
+void cg_store_param(int index, int offset, int type)
+{
+	char addr[32];
+
+	snprintf(addr, sizeof(addr), "%d(%%rbp)", offset);
+	if (index >= 6)
+	{
+		fprintf(Out_file, "\tmovq\t%d(%%rbp), %%rax\n", 16 + (index - 6) * 8);
+		const int size = type_size(type);
+		fprintf(Out_file, "\tmov%c\t%s, %s\n", size == 1 ? 'b' : size == 4 ? 'l' : 'q',
+			size == 1 ? "%al" : size == 4 ? "%eax" : "%rax", addr);
+		return;
+	}
+	switch (type_size(type))
+	{
+	case 1:
+		fprintf(Out_file, "\tmovb\t%s, %s\n", barg_reg_list[index], addr);
+		break;
+	case 4:
+		fprintf(Out_file, "\tmovl\t%s, %s\n", darg_reg_list[index], addr);
+		break;
+	default:
+		fprintf(Out_file, "\tmovq\t%s, %s\n", arg_reg_list[index], addr);
+		break;
+	}
 }
 
 
@@ -219,6 +590,8 @@ void cg_preamble()
 {
 	free_all_reg();
 	fputs(
+		//声明栈不可执行，否则链接器按可执行栈处理，NX 保护失效
+		"\t.section\t.note.GNU-stack,\"\",@progbits\n"
 		"\t.text\n"
 		".LC0:\n"
 		"\t.string\t\"%d\\n\"\n"
@@ -241,6 +614,8 @@ void cg_preamble()
 
 void cg_fun_preamble(const char* name)
 {
+	//新函数从干净的对齐状态开始
+	stack_bytes = 0;
 	fprintf(Out_file,
 		"\t.text\n"
 		"\t.globl\t%s\n"
@@ -271,10 +646,15 @@ void cg_postamble()
 		Out_file);
 }
 
-void cg_fun_postamble()
+//函数收尾：非 void 函数保留 %rax 里的返回值，不能被清零
+void cg_fun_postamble(int keep_rax)
 {
-	fputs("\tmovl $0, %eax\n"
-		  "\tpopq     %rbp\n"
-		 "\tret\n"
+	if (!keep_rax)
+		fputs("\tmovl\t$0, %eax\n", Out_file);
+	//序言用 subq 开了栈帧，收尾必须先把 %rsp 拨回 %rbp
+	//否则 popq 弹出的是局部变量，ret 取到的不是返回地址
+	fputs("\tmovq\t%rbp, %rsp\n"
+		  "\tpopq\t%rbp\n"
+		  "\tret\n"
 		, Out_file);
 }

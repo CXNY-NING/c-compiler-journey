@@ -88,6 +88,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalOptions>/source-charset:utf-8 /execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
@@ -104,6 +105,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalOptions>/source-charset:utf-8 /execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
@@ -118,6 +120,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalOptions>/source-charset:utf-8 /execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
@@ -134,6 +137,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalOptions>/source-charset:utf-8 /execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
@@ -157,6 +161,7 @@
     <ClCompile Include="scan.cpp" />
     <ClCompile Include="stmt.cpp" />
     <ClCompile Include="symbol.cpp" />
+    <ClCompile Include="types.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Parser.h" />
@@ -172,6 +177,35 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\tests\cases\input01" />
+    <None Include="..\tests\cases\input02" />
+    <None Include="..\tests\cases\input04" />
+    <None Include="..\tests\cases\input05" />
+    <None Include="..\tests\cases\input06" />
+    <None Include="..\tests\cases\input07" />
+    <None Include="..\tests\cases\input08" />
+    <None Include="..\tests\cases\input09" />
+    <None Include="..\tests\cases\input10" />
+    <None Include="..\tests\cases\input11" />
+    <None Include="..\tests\cases\input12" />
+    <None Include="..\tests\cases\input13" />
+    <None Include="..\tests\cases\input14" />
+    <None Include="..\tests\cases\input15" />
+    <None Include="..\tests\cases\input16" />
+    <None Include="..\tests\cases\input17" />
+    <None Include="..\tests\cases\input18" />
+    <None Include="..\tests\cases\input19" />
+    <None Include="..\tests\cases\input20" />
+    <None Include="..\tests\cases\input21" />
+    <None Include="..\tests\cases\input22" />
+    <None Include="..\tests\cases\input23" />
+    <None Include="..\tests\cases\input24" />
+    <None Include="..\tests\cases\input25" />
+    <None Include="..\tests\cases\input26" />
+    <None Include="..\tests\cases\input27" />
+    <None Include="..\tests\cases\input27.options" />
+    <None Include="..\tests\cases\input28" />
+    <None Include="..\tests\cases\input29" />
+    <None Include="..\tests\cases\input30" />
     <None Include="out" />
     <None Include="out.s" />
   </ItemGroup>

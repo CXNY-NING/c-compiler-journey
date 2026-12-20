@@ -1,4 +1,5 @@
 ﻿#include "diag.h"
+#include "utf8io.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -23,7 +24,12 @@ void diag_set_file(const char *fname)
 //读入整份源码并按行切开，诊断时按行号取回原文
 void diag_load_source(const char *fname)
 {
-    FILE *f = fopen(fname, "rb");
+    free(src_lines);
+    free(src_text);
+    src_lines = NULL;
+    src_text = NULL;
+    src_line_count = 0;
+    FILE *f = cwj_fopen(fname, "rb");
     long size;
     long i;
     int n;

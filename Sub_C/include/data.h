@@ -18,6 +18,9 @@ extern char buffer[Buf_Max + 1];//缓存区
 extern symbol_table Global_sym[Gsymnum];
 // 符号表已用数量，定义在 symbol.cpp
 extern int G_sym_num;
+// 局部符号表容量：一个函数的形参加局部变量
+#define Lsymnum 256
+extern symbol_table Local_sym[Lsymnum];
 extern int label;
 
 #endif // !Data

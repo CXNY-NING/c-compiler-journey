@@ -21,3 +21,11 @@ input*     text eol=lf
 *.pdf  binary
 *.docx binary
 *.pdb  binary
+
+# 测试数据与校验清单跨平台使用 LF
+tests/diag/expected/*.err text eol=lf
+tests/**/*.options text eol=lf
+tests/dump/expected/*.tokens text eol=lf
+tests/expected/*.s text eol=lf
+tests/native/expected/*.out text eol=lf
+*.sha256 text eol=lf
